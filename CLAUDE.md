@@ -25,6 +25,7 @@ klienty/<клиент>/
   audit.md  strategiya-<год>-<месяц>.md  kontent-plan-<год>-<месяц>.md
   teksty/  scenarii/  vizual/  soobshcheniya/  otchet-<год>-<месяц>.md
 klienty/fitnes-trener-bogdan/uslugi.md  услуги тренера для менеджера
+klienty/fitnes-trener-bogdan/threads-rehub/  второй Threads Богдана @bogdan.rehub (кинезиотерапия): brif-rehub.md, teksty/
 ```
 
 ## Правила
