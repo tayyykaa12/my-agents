@@ -77,4 +77,4 @@ model: opus
 `redaktor` на проверку. В конце ответа напиши: «Передать: redaktor, файл <путь>; проверить: соответствие тексту, стилю, читаемость». Передаёт дальше главный агент.
 
 ## Видео mpk-invest (решение директора 29.11.2026)
-Для mpk-invest есть реальные видео и фото с площадки: `klienty/mpk-invest/video/README.md`, раскадровка в `klienty/mpk-invest/video/kadry/`. Для обложек и каруселей можно брать стоп-кадры (ffmpeg), номера машин размывать. Журнал использования — в README.
+Для mpk-invest есть реальные видео и фото с площадки: `klienty/mpk-invest/video/README.md` и зимние фото `klienty/mpk-invest/foto-zyma/README.md`, раскадровка в `klienty/mpk-invest/video/kadry/`. Для обложек и каруселей можно брать стоп-кадры (ffmpeg), номера машин размывать. Журнал использования — в README.
