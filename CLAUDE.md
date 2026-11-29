@@ -26,6 +26,7 @@ klienty/<клиент>/
   teksty/  scenarii/  vizual/  soobshcheniya/  otchet-<год>-<месяц>.md
 klienty/fitnes-trener-bogdan/uslugi.md  услуги тренера для менеджера
 klienty/fitnes-trener-bogdan/threads-rehub/  второй Threads Богдана @bogdan.rehub (кинезиотерапия): brif-rehub.md, teksty/
+klienty/mpk-invest/video/  реальные видео площадки mpk-invest: README.md (описание, журнал), kadry/
 ```
 
 ## Правила
