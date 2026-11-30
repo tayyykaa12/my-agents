@@ -1,0 +1,56 @@
+# Карусели Богдана 1.12 (гарніри) и 3.12 (присід) — текст после redaktor
+import json,re,html,os
+D=os.path.dirname(os.path.abspath(__file__)); e=html.escape
+def acc(t): return re.sub(r'\*(.+?)\*',r'<span class="r">\1</span>',t)
+CSS=open(D+'/base.css.txt').read()
+EXTRA='''
+.tag{font:600 26px Montserrat;color:#B3B3B3;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
+.body b{font-weight:800}
+.big3{display:flex;gap:26px;margin-top:40px}.big3 div{flex:1;background:#161616;border:2px solid #2E2E2E;padding:26px 22px}
+.big3 .n{font:700 96px/1 Oswald}.big3 .l{font:600 26px/1.3 Montserrat;color:#B3B3B3;margin-top:10px}
+table{border-collapse:collapse;width:100%;margin-top:30px;font:600 34px Montserrat}
+td,th{padding:16px 14px;border-bottom:2px solid #2E2E2E;text-align:left}th{font:600 24px Montserrat;color:#B3B3B3;letter-spacing:2px;text-transform:uppercase}
+td.n{font:700 40px Oswald;text-align:right}th.n{text-align:right}td.top{color:#E1141B}
+.cap{font:500 24px Montserrat;color:#B3B3B3;margin-top:18px}
+.step{display:flex;gap:22px;margin-top:22px}.step .sn{flex:0 0 50px;font:700 56px/1 Oswald;color:#E1141B}.step .t{font:500 29px/1.36 Montserrat;padding-right:150px}.step .t b{font-weight:800}
+.blk{background:#161616;border-left:10px solid #E1141B;padding:26px 30px;margin-top:24px}.blk .h{font:700 26px Montserrat;color:#E1141B;letter-spacing:3px;margin-bottom:12px}.blk .t{font:500 30px/1.4 Montserrat}
+.bar{height:26px;background:#2E2E2E;margin-top:16px;position:relative}.bar i{position:absolute;left:0;top:0;bottom:0;background:#E1141B}
+'''
+CSS=CSS.replace('</style>',EXTRA+'</style>')
+S=[]
+def K(id,inner,n,T,bg):
+    S.append(f'<div class="s k" id="{id}">{bg}<div class="num">{n:02d} / {T:02d}</div>{inner}<div class="nick">@konoplyanik2.0</div></div>')
+G='<div class="glow"></div>'; SL=G+'<div class="slash"></div><div class="slash2"></div>'
+def ph(f,pos,sz='cover'): return f'<div class="ph" style="background-image:url({f});background-position:{pos};background-size:{sz}"></div><div class="gb"></div>'
+def mid(h,inner): return f'<div class="wrap mid"><h2 style="font-size:100px">{acc(h)}</h2>{inner}</div>'
+def body(t,fs=34,mt=26): return f'<div class="body" style="font-size:{fs}px;margin-top:{mt}px">{t}</div>'
+# ===== К1 1.12
+T=9;c='g'
+K(c+'1',ph('05-svetr-cegla-noha-na-vystupi-usmishka.jpg','50% 31%','280% auto')+'<div class="wrap" style="bottom:150px"><div class="tag" style="color:#fff">▸ ГАРНІРИ В ЦИФРАХ</div><h1 style="font-size:104px">100 Г ГОТОВОЇ ГРЕЧКИ — МЕНШЕ БІЛКА, НІЖ ОДНЕ <span class="r">ЯЙЦЕ</span></h1>'+body('Гречка, рис, булгур, картопля: білок і клітковина в 100 г готового гарніру. І 4 способи добрати те, чого бракує.',32,22)+'</div><div class="pill">ГОРТАЙ →</div>',1,T,'')
+K(c+'2',mid('ЧОМУ НА ПАЧЦІ *ІНШІ* ЦИФРИ',body('На пачці — склад сухої крупи. У каструлі вона вбирає воду й важчає в 3–4 рази: зі 100 г сухої гречки виходить близько <b>350 г каші</b>. Білок той самий, тільки розходиться на всю каструлю.')+'<table><tr><th>Гречка</th><th class="n">Суха, 100 г</th><th class="n">Готова, 100 г</th></tr><tr><td>Білок</td><td class="n">12 г</td><td class="n top">3,4 г</td></tr><tr><td>Ккал</td><td class="n">340</td><td class="n top">92</td></tr></table><div class="body" style="font:700 40px Oswald;margin-top:30px;color:#E1141B">100 г → 350 г</div>'),2,T,SL)
+def three(a,b,cc): return '<div class="big3">'+''.join(f'<div><div class="n{" r" if i==hi else ""}">{v}</div><div class="l">{l}</div></div>' for i,(v,l,hi) in enumerate([(a,'г білка',0 if HI==0 else -1),(b,'г клітковини',1 if HI==1 else -1),(cc,'ккал',-1)]))+'</div>'
+HI=0; K(c+'3',mid('ГРЕЧКА — 3,4 Г *БІЛКА*',three('3,4','2,7','92')+body('Лідер за білком серед чотирьох. У гречці більше лізину — амінокислоти, якої бракує рису й пшениці, тому її білок повніший.')+body('Але навіть 200 г каші — це <b>7 г білка</b>. Гречка — гарнір, а не білкова страва.')),3,T,G)
+HI=1; K(c+'4',mid('БУЛГУР — 4,5 Г *КЛІТКОВИНИ*',three('3,1','4,5','83')+body('Пшеницю пропарюють цілою, разом з оболонкою, а в оболонці і є клітковина. Вона сповільнює спорожнення шлунка, і глюкоза з тарілки надходить у кров поступово.')+body('150 г булгуру — <b>6,8 г клітковини</b>, понад чверть денних 25 г.')+'<div class="bar"><i style="width:27%"></i></div><div class="cap">6,8 з 25 г</div>'),4,T,SL)
+K(c+'5',mid('РИС — 0,4 Г *КЛІТКОВИНИ*','<div class="blk"><div class="h">БІЛИЙ</div><div class="t">2,7 г білка · 0,4 г клітковини · 130 ккал</div></div><div class="blk"><div class="h">БУРИЙ</div><div class="t">2,7 г білка · 1,6 г клітковини · 123 ккал</div></div>'+body('Шліфування знімає висівкову оболонку й зародок, і з ними майже всю клітковину. Рис вбирає менше води, ніж гречка й булгур, тому в 100 г готового калорій найбільше з чотирьох.')),5,T,G)
+K(c+'6',mid('КАРТОПЛЯ — НАЙМЕНШЕ *БІЛКА*','<div class="blk"><div class="h">ВАРЕНА БЕЗ ШКІРКИ</div><div class="t">1,7 г білка · 2,0 г клітковини · 86 ккал</div></div><div class="blk"><div class="h">ЗАПЕЧЕНА ЗІ ШКІРКОЮ</div><div class="t">2,5 г білка · 2,2 г клітковини · 93 ккал</div></div>'+body('Варена картопля на 77% вода, тому калорій у ній менше, ніж у рисі. У дослідженні ситості 38 продуктів вона посіла <b>перше місце</b>: у 3,2 раза ситніша за білий хліб тієї ж калорійності.')+'<div class="body" style="font:700 64px Oswald;color:#E1141B;margin-top:20px">№1 З 38</div>'),6,T,SL)
+rows=[('Гречка','3,4','2,7','92',0),('Булгур','3,1','4,5','83',1),('Рис білий','2,7','0,4','130',-1),('Рис бурий','2,7','1,6','123',-1),('Картопля варена','1,7','2,0','86',-1)]
+tb='<table><tr><th>На 100 г готового</th><th class="n">Білок</th><th class="n">Клітк.</th><th class="n">Ккал</th></tr>'+''.join(f'<tr><td>{n}</td><td class="n{" top" if hi==0 else ""}">{a}</td><td class="n{" top" if hi==1 else ""}">{b}</td><td class="n{" top" if n=="Булгур" else ""}">{k}</td></tr>' for n,a,b,k,hi in rows)+'</table>'
+K(c+'7',mid('УСІ 4 В ОДНІЙ *ТАБЛИЦІ*',tb+body('Для порівняння: 1 яйце — <b>6 г білка</b>, 100 г запеченого курячого філе — <b>31 г</b>.',30,24)+'<div class="cap">Дані USDA, зварено у воді без солі й олії.</div>'),7,T,G)
+st=[('Білок — поруч.','100 г запеченого курячого філе дають 31 г білка, у 9 разів більше, ніж 100 г гречки.'),('Сочевиця в каструлю.','50 г сухої червоної сочевиці на 100 г сухої гречки — плюс 12 г білка на каструлю, вариться ті самі 15 хвилин.'),('До рису — овочі.','200 г вареної броколі дають 6,6 г клітковини, якої в рисі майже немає.'),('Картоплю — зі шкіркою.','Запечена в мундирі дає 2,5 г білка замість 1,7 г у вареній чищеній — майже в 1,5 раза більше.')]
+K(c+'8',mid('ЯК ДОБРАТИ ТЕ, ЧОГО *БРАКУЄ*',''.join(f'<div class="step"><div class="sn">{i}</div><div class="t"><b>{a}</b> {b}</div></div>' for i,(a,b) in enumerate(st,1))),8,T,SL)
+K(c+'9',ph('04-kurtka-cegla-ok-zhest-usmishka.jpg','45% 34%','220% auto')+'<div class="wrap" style="bottom:150px"><h1 style="font-size:120px">ЗБЕРЕЖИ <span class="r">ТАБЛИЦЮ</span></h1>'+body('Вона на слайді 7. Наступного разу, коли рахуватимеш білок за пачкою крупи, відкрий її.',36,22)+'</div>',9,T,'')
+# ===== К2 3.12
+c='p'
+K(c+'1',ph('03-kurtka-park-pohliad-v-kameru.jpg','54% 15%','200% auto')+'<div class="wrap" style="bottom:150px"><div class="tag" style="color:#fff">▸ ПРИСІДАННЯ</div><h1 style="font-size:112px">ТИ ПРИСІДАЄШ ДЛЯ СІДНИЦЬ. А ПРАЦЮЄ <span class="r">ПОПЕРЕК</span></h1>'+body('Нахил таза вперед, затиснуті стегна, «кругла» спина: 3 причини, як перевірити кожну за 30 секунд і що робити.',32,22)+'</div><div class="pill">ГОРТАЙ →</div>',1,T,'')
+K(c+'2',mid('ПОПЕРЕК ЗАБИРАЄ ЧУЖУ *РОБОТУ*',body('Присід — рух у трьох суглобах: кульшовому, колінному й гомілковостопному. Коли одному бракує амплітуди чи правильного положення, тіло добирає рух там, де він дається легше, — у попереку.',36)+body('Нервова система завжди обирає найкоротший шлях. <b>Ось три місця, де бракує руху.</b>',36)),2,T,SL)
+def cause(n,h,t): return mid(h,f'<div class="big" style="opacity:.14">{n}</div>'+body(t,38,30))
+K(c+'3',cause(1,'1. ПЕРЕДНІЙ НАХИЛ *ТАЗА*','Таз нахилений уперед, поперек у постійному прогині, нижні ребра «розкриті». Розгиначі спини в такій позиції вже скорочені й тримають тебе ще до першого повторення, а великий сідничний розтягнутий і вмикається із запізненням.<br><br>Під вагою роботу забирає той м’яз, який уже напружений.'),3,T,G)
+def fix(t,w): return mid('ПЕРЕВІР І *ВИПРАВ*',f'<div class="blk"><div class="h">ТЕСТ, 30 С</div><div class="t">{t}</div></div><div class="blk"><div class="h">ЩО РОБИТИ</div><div class="t">{w}</div></div>')
+K(c+'4',fix('Стань спиною до стіни, п’яти за 5 см від неї. Сідниці, лопатки й потилиця торкаються стіни. Просунь долоню під поперек. Долоня проходить щільно — норма. Проходить кулак або долоня вільно ходить, а нижні ребра випирають уперед — ознака, що таз тягне вперед. Дивись на ребра: об’ємні сідниці й самі дають просвіт.','Перед кожним підходом — повний видих, нижні ребра вниз, сідниці ледь стиснуті: таз стає рівно. На розминці «мертвий жук» 2×8 на кожен бік, поперек притиснутий до підлоги весь підхід.'),4,T,SL)
+K(c+'5',cause(2,'2. ЗАТИСНУТІ *СТЕГНА*','Клубово-поперековий м’яз кріпиться до поперекових хребців і стегнової кістки. Коли щодня сидиш по 8 годин, він звикає до вкороченої довжини. У верхній точці присіду стегно не може розігнутися до кінця, і випрямлення доробляє поперек прогином.<br><br>Сідниця недопрацьовує, поперек доробляє.'),5,T,G)
+K(c+'6',fix('Сядь на самий край ліжка, щоб стегна звисали, і ляж на спину. Обома руками притягни одне коліно до грудей — рівно до моменту, коли поперек ляже на ліжко. Друга нога вільно звисає, стопа не спирається на підлогу. Її стегно лишається вище краю ліжка — згиначі вкорочені.','Напівколінна розтяжка: коліно на подушці, таз підкручений, сідниця задньої ноги стиснута, рука з того ж боку тягнеться вгору. 2×40 с на кожен бік перед тренуванням. У присіді закінчуй підйом сідницями.'),6,T,SL)
+K(c+'7',cause(3,'3. «КРУГЛА» СПИНА *ВНИЗУ*','У нижній точці таз підкручується під себе, і поперек округлюється. Це момент, коли кульшовий суглоб вичерпав згинання, а ти йдеш глибше. Рух добирає поперековий відділ, і вага тисне на передній край міжхребцевих дисків.<br><br>Жорсткий гомілкостоп додає своє: коліно не йде вперед, корпус падає на стегна.'),7,T,G)
+K(c+'8',fix('Стань рачки: долоні під плечима, коліна на ширині твоїх стоп у присіді, спина рівна. Повільно відводь таз до п’ят і зніми себе збоку на телефон. Момент, коли поперек починає круглитися, — межа згинання в кульшовому.','Знайди лаву чи стілець такої висоти, де поперек ще рівний, і присідай до неї: торкнулася — встаєш. Носки на 15–30° назовні. Якщо коліно не йде вперед, підклади під п’яти 2 см. Глибину додавай по 2–3 см, коли спина рівна в усіх повтореннях.'),8,T,SL)
+K(c+'9',ph('02-kurtka-park-profil.jpg','60% 15%','200% auto')+'<div class="wrap" style="bottom:150px"><h1 style="font-size:96px">ЗБЕРЕЖИ — І ЗРОБИ 3 ТЕСТИ ДО <span class="r">ТРЕНУВАННЯ</span></h1>'+body('Три причини — три різні виправлення. Тому одна програма присідань на всіх і не працює.',34,22)+'<div class="cap" style="margin-top:22px">Поперек болить і в спокої, вночі або віддає онімінням у ногу — спершу до лікаря.</div></div>',9,T,'')
+open(D+'/p.html','w',encoding='utf-8').write(CSS+''.join(S)+'</body></html>')
+json.dump([[f'g{i}',False] for i in range(1,10)]+[[f'p{i}',False] for i in range(1,10)],open(D+'/ids.json','w'))
