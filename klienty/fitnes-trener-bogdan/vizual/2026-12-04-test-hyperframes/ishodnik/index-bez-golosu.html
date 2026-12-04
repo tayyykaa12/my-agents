@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="uk"
+  data-composition-variables='[
+    {"id":"hook1","type":"string","label":"Хук, рядок 1","default":"+1 КГ ПІСЛЯ СУШІ ЧИ ПІЦИ?"},
+    {"id":"hook2","type":"string","label":"Хук, рядок 2","default":"ЗВІДКИ ВІН І КОЛИ ЗНИКНЕ"},
+    {"id":"red","type":"color","label":"Бренд-червоний","default":"#E1141B"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ground:#0A0A0A; --plate:#161616; --line:#2E2E2E; --ink:#FFFFFF; --muted:#B3B3B3; --red:#E1141B; --crimson:#5C0A0D; --font-display:"Oswald"; --brand:#FFFFFF; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; color:var(--ink); font-family:"Montserrat"; }
+      .scene { position:absolute; inset:0; overflow:hidden; }
+      .haze-br { position:absolute; inset:0; background:radial-gradient(70% 45% at 100% 100%, var(--crimson) 0, transparent 70%), var(--ground); }
+      .haze-tl { position:absolute; inset:0; background:radial-gradient(70% 45% at 0% 0%, var(--crimson) 0, transparent 70%), var(--ground); }
+      .glow { position:absolute; border-radius:50%; background:radial-gradient(circle, #E1141B99 0, #E1141B33 40%, transparent 68%); }
+      .plate { position:absolute; left:110px; width:790px; background:var(--plate); border:1px solid var(--line); border-radius:6px; padding:34px 38px; }
+      .H { font:700 88px/1.04 "Oswald"; text-transform:uppercase; }
+      .M { font:700 64px/1.08 "Oswald"; text-transform:uppercase; }
+      .S { font:600 40px/1.3 "Montserrat"; }
+      .r { color:var(--red); }
+      .wd { display:inline-block; margin-right:.2em; }
+      .num { position:absolute; left:120px; top:300px; font:700 170px/1 "Oswald"; color:var(--red); }
+      .pin { position:absolute; left:110px; width:790px; top:300px; text-align:center; font:600 32px "Montserrat"; color:var(--muted); background:var(--plate); border:1px solid var(--line); border-radius:6px; padding:14px; }
+      .nick { position:absolute; left:0; right:0; top:1262px; text-align:center; font:600 28px "Montserrat"; color:#ffffff99; }
+      .abs { position:absolute; }
+      .leaf { position:absolute; width:130px; height:150px; background:#fff; border-radius:6px; color:#0A0A0A; text-align:center; font:700 78px/1 "Oswald"; padding-top:44px; border-top:24px solid var(--red); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+
+      <!-- 1. Хук + обкладинка -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.5" data-track-index="0" data-track-kind="graphics">
+        <div class="haze-br"></div>
+        <div class="glow" style="left:40px;top:180px;width:1000px;height:1000px"></div>
+        <img id="s1-cut" class="abs" src="assets/bogdan-04.png" style="left:0;top:110px;width:1080px" />
+        <svg id="s1-roll1" class="abs" viewBox="0 0 100 100" width="150" style="left:40px;top:330px"><circle cx="50" cy="50" r="46" fill="#1d1d1d" stroke="#2E2E2E" stroke-width="3"/><circle cx="50" cy="50" r="33" fill="#f3efe6"/><circle cx="50" cy="50" r="15" fill="#e8743b"/><circle cx="44" cy="46" r="5" fill="#9bc46b"/></svg>
+        <svg id="s1-pizza1" class="abs" viewBox="0 0 100 100" width="170" style="left:870px;top:300px"><path d="M50 95 L8 12 Q50 -6 92 12 Z" fill="#f2c14e" stroke="#c98a2b" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="34" r="8" fill="#E1141B"/><circle cx="60" cy="52" r="8" fill="#E1141B"/><circle cx="48" cy="70" r="6" fill="#E1141B"/></svg>
+        <svg id="s1-roll2" class="abs" viewBox="0 0 100 100" width="120" style="left:900px;top:720px"><circle cx="50" cy="50" r="46" fill="#1d1d1d" stroke="#2E2E2E" stroke-width="3"/><circle cx="50" cy="50" r="33" fill="#f3efe6"/><circle cx="50" cy="50" r="15" fill="#e8743b"/></svg>
+        <svg id="s1-pizza2" class="abs" viewBox="0 0 100 100" width="140" style="left:20px;top:760px"><path d="M50 95 L8 12 Q50 -6 92 12 Z" fill="#f2c14e" stroke="#c98a2b" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="34" r="8" fill="#E1141B"/><circle cx="60" cy="52" r="8" fill="#E1141B"/></svg>
+        <div id="s1-plate" class="plate" style="top:860px">
+          <div id="s1-l1" class="H"><span class="wd r">+1 КГ</span><span class="wd">ПІСЛЯ</span><span class="wd">СУШІ</span><span class="wd">ЧИ</span><span class="wd">ПІЦИ?</span></div>
+          <div id="s1-l2" class="M" style="margin-top:18px"><span class="wd">ЗВІДКИ</span><span class="wd">ВІН</span><span class="wd">І</span><span class="wd">КОЛИ</span><span class="wd">ЗНИКНЕ</span></div>
+        </div>
+        <div class="nick">@konoplyanik2.0</div>
+      </div>
+
+      <!-- 2. Сіль -->
+      <div id="s2" class="scene clip" data-start="4.5" data-duration="3.5" data-track-index="0" data-track-kind="graphics">
+        <div class="haze-tl"></div>
+        <div id="s2-num" class="num" style="top:330px">1</div>
+        <svg id="s2-spoons" class="abs" viewBox="-70 0 470 300" width="480" style="left:150px;top:480px"><g fill="#3a1d10" stroke="#fff" stroke-width="7"><ellipse cx="110" cy="110" rx="80" ry="48"/><ellipse cx="270" cy="180" rx="80" ry="48"/></g><g stroke="#fff" stroke-width="16" stroke-linecap="round"><line x1="40" y1="70" x2="-60" y2="10"/><line x1="200" y1="140" x2="120" y2="70"/></g></svg>
+        <svg class="abs" viewBox="0 0 300 360" width="230" style="left:670px;top:430px"><defs><clipPath id="s2-gc"><path d="M40 40 L260 40 L235 340 L65 340 Z"/></clipPath></defs><g clip-path="url(#s2-gc)"><rect id="s2-water" x="0" y="90" width="300" height="260" fill="#3b8fd8" opacity=".85"/></g><path d="M40 40 L260 40 L235 340 L65 340 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><div class="abs" style="left:670px;top:380px;width:230px;text-align:center;font:700 40px Oswald;color:#B3B3B3">0,5 Л</div>
+        <div class="plate" style="top:860px">
+          <div id="s2-l1" class="M"><span class="wd">2 ЛОЖКИ</span><span class="wd">СОЄВОГО</span><span class="wd">≈&nbsp;5&nbsp;Г&nbsp;СОЛІ</span></div>
+          <div id="s2-l2" class="H" style="margin-top:14px"><span class="wd">→ ДО</span><span class="wd r">0,5&nbsp;Л</span><span class="wd">ВОДИ</span></div>
+        </div>
+      </div>
+
+      <!-- 3. Глікоген -->
+      <div id="s3" class="scene clip" data-start="8" data-duration="4" data-track-index="0" data-track-kind="graphics">
+        <div class="haze-br"></div>
+        <div class="pin">ДО 0,5 Л + ДО 400 Г + …</div>
+        <div id="s3-num" class="num" style="top:400px">2</div>
+        <svg id="s3-rice" class="abs" viewBox="0 0 200 160" width="250" style="left:340px;top:400px"><path d="M10 70 H190 Q180 150 100 150 Q20 150 10 70Z" fill="#fff"/><g fill="#f3efe6" stroke="#ccc" stroke-width="2"><ellipse cx="30" cy="42" rx="10" ry="6"/><ellipse cx="48" cy="46" rx="10" ry="6"/><ellipse cx="66" cy="50" rx="10" ry="6"/><ellipse cx="84" cy="54" rx="10" ry="6"/><ellipse cx="102" cy="58" rx="10" ry="6"/><ellipse cx="120" cy="54" rx="10" ry="6"/><ellipse cx="138" cy="50" rx="10" ry="6"/><ellipse cx="156" cy="46" rx="10" ry="6"/><ellipse cx="174" cy="42" rx="10" ry="6"/></g></svg>
+        <svg class="abs" viewBox="0 -70 260 250" width="250" style="left:650px;top:400px;overflow:visible"><g id="s3-drops" fill="#3b8fd8"><path d="M40 4 C40 4 22 28 22 38 a18 18 0 0 0 36 0 C58 28 40 4 40 4Z"/><path d="M130 4 C130 4 112 28 112 38 a18 18 0 0 0 36 0 C148 28 130 4 130 4Z"/><path d="M220 4 C220 4 202 28 202 38 a18 18 0 0 0 36 0 C238 28 220 4 220 4Z"/><path d="M85 94 C85 94 67 118 67 128 a18 18 0 0 0 36 0 C103 118 85 94 85 94Z"/><path d="M175 94 C175 94 157 118 157 128 a18 18 0 0 0 36 0 C193 118 175 94 175 94Z"/></g></svg>
+        <div id="count-up" class="abs" data-composition-id="count-up" data-composition-src="compositions/components/count-up.html"
+          data-start="9" data-duration="3" data-track-index="1" data-track-kind="graphics"
+          data-variable-values='{"start":0,"end":400,"prefix":"до ","suffix":" г","accent":"green","exit":"none"}'
+          style="left:120px;top:600px;width:780px;height:250px"></div>
+        <div class="plate" style="top:860px">
+          <div id="s3-l1" class="M"><span class="wd">РИС</span><span class="wd">→ ГЛІКОГЕН:</span></div>
+          <div id="s3-l2" class="S" style="margin-top:12px"><span class="wd">1&nbsp;г глікогену</span><span class="wd">≈&nbsp;3&nbsp;г&nbsp;води.</span></div>
+          <div id="s3-l3" class="H" style="margin-top:12px"><span class="wd">ЦЕ ДО</span><span class="wd r">400&nbsp;Г</span><span class="wd">ВОДИ</span></div>
+        </div>
+      </div>
+
+      <!-- 4. Залишок вечері -->
+      <div id="s4" class="scene clip" data-start="12" data-duration="3.5" data-track-index="0" data-track-kind="graphics">
+        <div class="haze-tl"></div>
+        <div class="pin">ДО 0,5 Л + ДО 400 Г + ЗАЛИШОК</div>
+        <div id="s4-num" class="num" style="top:400px">3</div>
+        <svg class="abs" viewBox="0 0 860 300" width="560" style="left:330px;top:420px"><path d="M60 80 H780 Q820 80 820 120 V140 Q820 180 780 180 H120 Q80 180 80 220 Q80 260 120 260 H700" fill="none" stroke="#5C0A0D" stroke-width="60" stroke-linecap="round"/><circle id="s4-blob" cx="150" cy="80" r="26" fill="#c98a2b"/></svg>
+        <div id="s4-leaf1" class="leaf" style="left:420px;top:650px">1</div>
+        <div id="s4-leaf2" class="leaf" style="left:580px;top:650px">2</div>
+        <div class="plate" style="top:830px">
+          <div id="s4-l1" class="M"><span class="wd">ЗАЛИШОК</span><span class="wd">ВЕЧЕРІ</span><span class="wd">В КИШКІВНИКУ</span></div>
+          <div id="s4-l2" class="M" style="margin-top:14px;font-size:72px"><span class="wd">ВИХОДИТЬ ЗА</span><span class="wd r">1–2&nbsp;ДНІ</span></div>
+        </div>
+      </div>
+
+      <!-- 5. Повернення ваги -->
+      <div id="s5" class="scene clip" data-start="15.5" data-duration="2.5" data-track-index="0" data-track-kind="graphics">
+        <div class="haze-br"></div>
+        <div id="s5-leaf1" class="leaf" style="left:130px;top:470px">1</div>
+        <div id="s5-leaf2" class="leaf" style="left:290px;top:470px">2</div>
+        <div id="s5-leaf3" class="leaf" style="left:450px;top:470px">3</div>
+        <svg class="abs" viewBox="0 0 300 300" width="250" style="left:650px;top:440px"><rect x="10" y="10" width="280" height="280" rx="40" fill="#1d1d1d" stroke="#fff" stroke-width="8"/><path d="M60 150 A90 90 0 0 1 240 150" fill="none" stroke="#B3B3B3" stroke-width="8"/><line id="s5-needle" x1="150" y1="150" x2="150" y2="70" stroke="#E1141B" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="150" r="12" fill="#fff"/></svg>
+        <div class="plate" style="top:860px">
+          <div id="s5-l1" class="H"><span class="wd">2–3</span><span class="wd">ЗВИЧАЙНІ</span><span class="wd">ДНІ</span></div>
+          <div id="s5-l2" class="M" style="margin-top:14px"><span class="wd">— І ВАГА</span><span class="wd r">ПОВЕРТАЄТЬСЯ</span></div>
+        </div>
+      </div>
+
+      <!-- 6. Збережи -->
+      <div id="s6" class="scene clip" data-start="18" data-duration="2" data-track-index="0" data-track-kind="graphics">
+        <div class="haze-br"></div>
+        <div class="glow" style="left:380px;top:420px;width:900px;height:900px"></div>
+        <img id="s6-cut" class="abs" src="assets/bogdan-04.png" style="left:420px;top:460px;width:760px" />
+        <div id="s6-plate" class="plate" style="left:110px;width:440px;top:700px">
+          <div id="s6-l1" class="H r"><span class="wd">ЗБЕРЕЖИ</span></div>
+          <svg viewBox="0 0 40 52" width="80" style="display:block;margin-top:24px"><path d="M4 4 H36 V48 L20 36 L4 48Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="nick">@konoplyanik2.0</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // text-stagger з реєстру: слова піднімаються з розмиття
+      const words = (sel, at, stagger = 0.09) =>
+        tl.fromTo(sel + " .wd", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, stagger, ease: "power3.out" }, at);
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at);
+      const slideNum = (sel, at) => tl.fromTo(sel, { opacity: 0, x: -260 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)" }, at);
+
+      // 1
+      tl.fromTo("#s1-cut", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#s1-cut", { scale: 1 }, { scale: 1.03, duration: 3.8, ease: "none" }, 0.6);
+      ["#s1-roll1", "#s1-pizza1", "#s1-roll2", "#s1-pizza2"].forEach((s, i) =>
+        tl.fromTo(s, { y: -1300, rotation: 180 - i * 90 }, { y: 0, rotation: 0, duration: 0.9, ease: "back.out(1.4)" }, i * 0.15));
+      words("#s1-l1", 0.2, 0.16);
+      words("#s1-l2", 2.0, 0.14);
+      // 2
+      slideNum("#s2-num", 4.5);
+      pop("#s2-spoons", 4.7);
+      tl.fromTo("#s2-water", { y: 260 }, { y: 0, duration: 1.8, ease: "power2.out" }, 5.0);
+      words("#s2-l1", 4.75, 0.2);
+      words("#s2-l2", 5.8, 0.15);
+      // 3
+      slideNum("#s3-num", 8);
+      pop("#s3-rice", 8.2);
+      tl.fromTo("#s3-drops path", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "back.out(2)" }, 8.5);
+      words("#s3-l1", 8.2, 0.15);
+      words("#s3-l2", 8.9, 0.2);
+      words("#s3-l3", 9.9, 0.15);
+      // 4
+      slideNum("#s4-num", 12);
+      tl.fromTo("#s4-blob", { x: 0 }, { x: 560, duration: 3.3, ease: "none" }, 12.1);
+      pop("#s4-leaf1", 13.0);
+      pop("#s4-leaf2", 13.6);
+      words("#s4-l1", 12.2, 0.18);
+      words("#s4-l2", 13.3, 0.15);
+      // 5
+      pop("#s5-leaf1", 15.6); pop("#s5-leaf2", 16.0); pop("#s5-leaf3", 16.4);
+      tl.fromTo("#s5-needle", { rotation: 30 }, { rotation: 0, svgOrigin: "150 150", duration: 1.2, ease: "power2.out" }, 16.4);
+      words("#s5-l1", 15.7, 0.15);
+      words("#s5-l2", 16.5, 0.15);
+      // 6
+      tl.fromTo("#s6-cut", { x: 220, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 17.9);
+      words("#s6-l1", 18.0, 0.1);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
