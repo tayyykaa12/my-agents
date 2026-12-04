@@ -64,4 +64,5 @@ Bebas Neue не брать: в версии с Google Fonts нет кирилл�
 | tg-accent | #5AB4FF | цифры, акцентные слова, полоски, линии |
 | ink | #FFFFFF | заголовки и текст |
 | ink-muted | #B3B3B3 | пояснения, подписи |
+Гайды (PDF-лид-магниты) — по референсам директора: `primery/gaydy-telegram-referensy/` (README с формулой).
 Instagram, Threads, сторис и Reels — по-прежнему по основной палитре выше (красный на чёрном).
