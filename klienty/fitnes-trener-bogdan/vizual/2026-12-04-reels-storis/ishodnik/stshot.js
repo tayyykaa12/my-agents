@@ -1,0 +1,3 @@
+const { chromium } = require('playwright');(async()=>{const d=process.argv[2];const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+await p.goto('file://'+d+'/st.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+for(const id of ['s1','s2']){await p.locator('#'+id).screenshot({path:d+'/storis-'+id+'.png'});const h=await p.evaluate(i=>{const e=document.querySelector('#'+i+' .pl');return e.getBoundingClientRect().bottom-document.querySelector('#'+i).getBoundingClientRect().top},id);console.log(id,'plate bottom',h)}await b.close()})();
