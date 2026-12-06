@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#1C1C1C}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 50% 44%,#2E2E2E 0%,#1C1C1C 70%)}
+#logo{position:absolute;left:160px;top:600px;width:760px;height:473px;transform-origin:50% 50%}
+#logo img{position:absolute;left:0;top:0;width:760px;height:473px}
+#line{position:absolute;left:50%;top:1152px;height:5px;width:0;background:#F28C1E;border-radius:3px;transform:translateX(-50%)}
+#scr{position:absolute;left:0;right:0;top:1210px;text-align:center;font:400 62px/1.2 'Bad Script',cursive;color:#fff;transform:rotate(-4deg)}
+#site{position:absolute;left:0;right:0;top:1330px;text-align:center;font:600 30px/1 Montserrat;letter-spacing:.25em;color:#A6A6A6}
+</style></head><body><div id="v">
+<div id="logo"><img id="o" src="L_orange.png"><img id="r" src="L_red.png"><img id="t" src="L_teal.png"><img id="g" src="L_green.png"><img id="x" src="L_text.png"></div>
+<div id="line"></div><div id="scr">Дякуємо захисникам і захисницям!</div>
+</div><script>
+window.END=4.4;
+const c=(v)=>Math.max(0,Math.min(1,v)), e=(v)=>{v=c(v);return 1-Math.pow(1-v,3)}, io=(v)=>{v=c(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+const k=(t,a,b)=>(t-a)/(b-a), $=(i)=>document.getElementById(i);
+function setT(t){
+ const po=io(k(t,.2,.55)), pr=io(k(t,.5,.85)), pt=io(k(t,.8,1.15)), pg=io(k(t,1.1,1.45));
+ $('o').style.clipPath=`inset(${(1-po)*100}% 0 0 0)`;   // снизу вверх
+ $('r').style.clipPath=`inset(0 ${(1-pr)*100}% 0 0)`;   // слева направо
+ $('t').style.clipPath=`inset(0 ${(1-pt)*100}% 0 0)`;
+ $('g').style.clipPath=`inset(0 0 ${(1-pg)*100}% 0)`;   // сверху вниз
+ const b=c(k(t,1.45,1.95)); const s=1+0.045*Math.sin(Math.PI*b);
+ const lg=$('logo'); lg.style.transform=`scale(${s})`;
+ const tx=e(k(t,1.5,2.1)); $('x').style.opacity=tx; $('x').style.transform=`translateX(${(1-tx)*-40}px)`; $('x').style.filter=`blur(${(1-tx)*8}px)`;
+ $('line').style.width=(e(k(t,2.0,2.45))*220)+'px';
+ const sc=e(k(t,2.25,2.95)); $('scr').style.opacity=sc; $('scr').style.filter=`blur(${(1-sc)*10}px)`; $('scr').style.marginTop=((1-sc)*24)+'px';
+
+ $('v').style.opacity=1;
+}
+setT(0);
+</script></body></html>
