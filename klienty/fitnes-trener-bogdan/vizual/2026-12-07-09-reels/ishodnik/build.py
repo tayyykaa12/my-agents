@@ -162,7 +162,7 @@ def flow():
 d = DUR['r1']
 s1 = [
  cover('cov08.jpg') + art(plate_svg('grechka', 300), 60, 1380, 'fall', 0.3) + art(plate_svg('vareniki', 300), 700, 1380, 'fall', 0.6, '') +
-   plate(W('ГРЕЧКА З КУРКОЮ ЧИ ВАРЕНИКИ?', 'M', 0.2) + W('СКІЛЬКИ *БІЛКА* В 300 Г', 'M', 1.8, style='margin-top:10px'), 860),
+   plate(W('ГРЕЧКА З КУРКОЮ ЧИ ВАРЕНИКИ?', 'M', 0.2) + W('СКІЛЬКИ *БІЛКА* В 300 Г', 'M', 1.8, style='margin-top:10px'), 900),
  '<div class="bgd"></div>' + art(plate_svg('grechka', 520), 280, 1300, 'slideL', 0) +
    '<div class="art fade" data-dl="0.2" style="left:60px;top:300px;font:600 40px Montserrat;color:#B3B3B3">180 Г ГРЕЧКИ + 120 Г ФІЛЕ</div>' +
    f'<div class="art" style="left:60px;top:420px;font:700 300px/1 Oswald;color:{RED}"><span class="cnt" data-dl="0.4" data-du="1.5" data-to="41" data-pre="≈ " data-suf=" Г"></span></div>' +
@@ -200,7 +200,7 @@ s2 = [
    f'<svg class="art" style="left:250px;top:330px" width="170" height="170" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" stroke="#2E2E2E" stroke-width="14" fill="none"/><circle class="ring" data-dl="1.0" data-du="2.0" cx="100" cy="100" r="90" stroke="{RED}" stroke-width="14" fill="none" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 100 100)"/></svg>' +
    LUNA.format(dl=1.2, a=0) + art(HEART, 820, 1020, 'pop', 1.4) +
    plate(W('НАХИЛ, РУКИ В «Y» · 10 РАЗІВ', 'M', 0.4) + W('спина рівна', 'X', 1.2), 760, 'width:620px'),
- '<div class="bgd"></div>' + cut('28.png', 470, 330, 1250) + LUNA.format(dl=99, a=0) + art(BOOK, 90, 640, 'pop', 0.3) + plate(W('*ЗБЕРЕЖИ*', 'H', 0.1), 820, 'width:480px'),
+ '<div class="bgd"></div>' + cut('28.png', 357, 420, 1000) + LUNA.format(dl=99, a=0) + art(BOOK, 90, 640, 'pop', 0.3) + plate(W('*ЗБЕРЕЖИ*', 'H', 0.1), 820, 'width:480px'),
 ]
 build('r2-luna-plechi', s2, d)
 
@@ -212,14 +212,14 @@ TWO = svg(420, 300, ''.join(f'<circle cx="{x}" cy="60" r="30" stroke="#B3B3B3" s
 CAL = svg(220, 220, f'<rect x="14" y="30" width="192" height="176" rx="14" stroke="#fff" stroke-width="8"/><path d="M14 74h192M60 14v32M160 14v32" stroke="#fff" stroke-width="8"/><text x="110" y="170" font-family="Oswald" font-weight="700" font-size="80" fill="#fff" text-anchor="middle">14</text>')
 MED = svg(220, 220, '<path d="M80 14h60v66h66v60h-66v66H80v-66H14V80h66z" stroke="#fff" stroke-width="8"/>')
 s3 = [
- cover('cov03.jpg') + plate(W('КОМУ ОНЛАЙН-ВЕДЕННЯ ПІДІЙДЕ, А КОМУ — *НІ*', 'H', 0.2), 770),
+ cover('cov03.jpg') + plate(W('КОМУ ОНЛАЙН-ВЕДЕННЯ ПІДІЙДЕ, А КОМУ — *НІ*', 'M', 0.2), 900),
  '<div class="bgd"></div>' + pin('ПІДІЙДЕ, ЯКЩО:', CHECK) + art(MAT, 330, 1300, 'pop', 0.5) + plate(W('ПОЧИНАЄШ З *НУЛЯ*', 'H', 0.3), 700),
  '<div class="bgd"></div>' + pin('ПІДІЙДЕ, ЯКЩО:', CHECK) + art(CARDS, 350, 1280, 'pop', 0.3) + plate(W('ВТОМИЛАСЯ ВІД *ДІЄТ*', 'H', 0.2), 700),
  '<div class="bgd"></div>' + pin('ПІДІЙДЕ, ЯКЩО:', CHECK) + art(TWO, 330, 1300, 'pop', 0.3) + plate(W('ХОЧЕШ ТРЕНУВАННЯ ПІД *СВОЄ* ТІЛО', 'H', 0.2) + W('а не загальну програму', 'X', 1.6), 600),
  '<div class="bgl"></div>' + pin('ЯК ПРОХОДИТЬ:', PINI) + flow() + plate(W('ТЕСТ → ТРЕНУВАННЯ → ЇЖА БЕЗ ГОЛОДУ → *ЗВ\'ЯЗОК*', 'M', 0.3), 600),
  '<div class="bgd"></div>' + pin('НЕ ПІДІЙДЕ, ЯКЩО:', CROSSI) + art(CAL, 230, 1320, 'pop', 0.4) + art(MED, 640, 1320, 'pop', 1.6) +
    plate(W('ЧЕКАЄШ РЕЗУЛЬТАТ ЗА *2 ТИЖНІ*', 'M', 0.3), 560) + plate(W('ПОТРІБНЕ ЛІКУВАННЯ', 'M', 1.5), 880),
- '<div class="bgd"></div>' + cut('28.png', 470, 360, 1200) +
+ '<div class="bgd"></div>' + cut('28.png', 380, 500, 1000) +
    plate(W('Вартість залежить від твоєї цілі та складності роботи', 'X', 0.2, style='margin-top:0'), 330, 'width:600px') +
    art(PLANE, 90, 1080, 'pop', 1.2) +
    plate(W('«*СТАРТ*» У DIRECT', 'H', 0.8), 640, 'width:600px'),
@@ -232,7 +232,7 @@ PHONE = svg(140, 90, '<rect x="6" y="6" width="128" height="78" rx="14" stroke="
 KB = svg(110, 120, '<path d="M35 40a25 25 0 1 1 40 0" stroke="#B3B3B3" stroke-width="8"/><circle cx="55" cy="78" r="36" fill="#B3B3B3"/>')
 BOT = svg(70, 150, '<rect x="10" y="30" width="50" height="114" rx="12" stroke="#B3B3B3" stroke-width="6"/><rect x="24" y="8" width="22" height="22" rx="4" fill="#B3B3B3"/>')
 s4 = [
- cover('cov07.jpg') + art(PHONE, 800, 880, 'pop', 1.9) + plate(W('БОЛИТЬ ПОПЕРЕК ПІСЛЯ ПРИСІДАНЬ?', 'M', 0.2) + W('2 ПОМИЛКИ, ЯКІ ВИДНО *ЗБОКУ*', 'M', 1.8, style='margin-top:12px'), 810),
+ cover('cov07.jpg') + art(PHONE, 800, 880, 'pop', 1.9) + plate(W('БОЛИТЬ ПОПЕРЕК ПІСЛЯ ПРИСІДАНЬ?', 'M', 0.2) + W('2 ПОМИЛКИ, ЯКІ ВИДНО *ЗБОКУ*', 'M', 1.8, style='margin-top:12px'), 860),
  '<div class="bgd"></div>' + pin('ВИГЛЯД ЗБОКУ') + num('1', 420) + art(squat(True), 520, 420, 'slideR', 0.3) +
    plate(W('ТАЗ ВСТАЄ *ПЕРШИМ*', 'M', 0.4) + W('→ нахил', 'X', 1.2), 1020, 'width:520px'),
  '<div class="bgd"></div>' + pin('ВИГЛЯД ЗБОКУ') + art(squat(False), 520, 420, 'slideR', 0.1) + plate(W('ГРУДИ Й ТАЗ — *РАЗОМ*', 'M', 0.3), 1020, 'width:520px'),
@@ -253,8 +253,8 @@ def card(letter, txt, small='', x=60, y=600, dl=0.3, cls='slideL'):
     sm = f'<div class="X" style="margin-top:4px">{small}</div>' if small else ''
     return f'<div class="pl {cls}" data-dl="{dl}" style="top:{y}px;left:{x}px;width:700px;padding:24px 34px"><div class="M"><span class="r">{letter}</span> — {txt}</div>{sm}</div>'
 s5 = [
- cover('cov15.jpg') + art(EGG, 60, 330, 'fall', 0.3, 'z-index:4') + art(CHEESE, 800, 360, 'fall', 0.55, 'z-index:4') +
-   plate(W('ЯЙЦЕ ЧИ 100 Г СИРУ?', 'H', 0.2) + W('ДЕ *БІЛКА* БІЛЬШЕ?', 'H', 1.2), 780),
+ cover('cov15.jpg') + art(EGG, 40, 720, 'fall', 0.3, 'z-index:4') + art(CHEESE, 820, 720, 'fall', 0.55, 'z-index:4') +
+   plate(W('ЯЙЦЕ ЧИ 100 Г СИРУ?', 'M', 0.2) + W('ДЕ *БІЛКА* БІЛЬШЕ?', 'M', 1.2), 930),
  '<div class="bgd"></div>' + pin('ДЕ БІЛКА БІЛЬШЕ?') + plate(W('*ЗУПИНИ* Й ВГАДАЙ', 'M', 0.1), 420, 'width:700px') +
    card('А', '1 ЯЙЦЕ', '', y=640, dl=0.5) + card('Б', '100 Г СИРУ', 'кисломолочного', y=820, dl=0.8) + card('В', 'ПОРІВНУ', '', y=1060, dl=1.1) +
    f'<svg class="art" style="left:800px;top:640px" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" stroke="#2E2E2E" stroke-width="14" fill="none"/><circle class="ring" data-dl="1.2" data-du="1.9" cx="100" cy="100" r="90" stroke="{RED}" stroke-width="14" fill="none" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 100 100)"/></svg>' +
@@ -281,7 +281,7 @@ LEG = svg(150, 150, '<path d="M30 120q-20-60 40-80q50-20 60 30q-10 40-50 40z" st
 PLATEOK = svg(200, 150, '<ellipse cx="100" cy="100" rx="90" ry="36" stroke="#fff" stroke-width="7"/><path d="M60 50l25 25 50-55" stroke="#fff" stroke-width="9"/>')
 COMM = svg(160, 140, '<path d="M14 14h132v88H64l-34 28v-28H14z" stroke="#fff" stroke-width="8"/>')
 s6 = [
- cover('cov06.jpg') + plate(W('«ГРЕЧКА, ГРУДКА, НУЛЬ ЖИРУ»', 'M', 0.2) + W('3 РЕЧІ, ЯКІ ТУТ НЕ *ПРАЦЮЮТЬ*', 'M', 2.2, style='margin-top:12px'), 810),
+ cover('cov06.jpg') + plate(W('«ГРЕЧКА, ГРУДКА, НУЛЬ ЖИРУ»', 'M', 0.2) + W('3 РЕЧІ, ЯКІ ТУТ НЕ *ПРАЦЮЮТЬ*', 'M', 2.2, style='margin-top:12px'), 860),
  '<div class="bgd"></div>' + pinS('0 г жиру', 0.5) + num('1', 420) + art(CARROT, 140, 1320, 'pop', 0.5) + art(DROP('none'), 560, 1310, 'pop', 0.8) +
    plate(W('НУЛЬ ЖИРУ: A, D, E, K ЗАСВОЮЮТЬСЯ *ПОГАНО*', 'M', 0.4), 660),
  '<div class="bgl"></div>' + pinS('щодня те саме', 0.5) + num('2', 420) + DAYS + plate(W('ОДНЕ МЕНЮ ЩОДНЯ — ДО ПЕРШОГО *ЗРИВУ*', 'M', 0.4), 660),
