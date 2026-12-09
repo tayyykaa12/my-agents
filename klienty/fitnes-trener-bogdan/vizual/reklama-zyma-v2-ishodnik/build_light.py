@@ -18,7 +18,7 @@ CSS = '''<!doctype html><html lang="uk"><head><meta charset="utf-8">
 .pts{position:absolute;display:flex;flex-direction:column;gap:18px}
 .pts div{font:700 var(--ps)/1.1 Montserrat;color:#0A0A0A;display:flex;align-items:center;gap:20px}
 .pts div:before{content:'';border-left:22px solid #E1141B;border-top:14px solid transparent;border-bottom:14px solid transparent;flex:none}
-.bog{position:absolute;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 98%);mask-image:linear-gradient(180deg,#000 70%,transparent 98%);filter:drop-shadow(0 18px 40px rgba(40,30,20,.35))}
+.bog{position:absolute}
 .rib{position:absolute;background:linear-gradient(90deg,#E1141B,#A50E14);color:#fff;font:700 36px Oswald;text-transform:uppercase;letter-spacing:.03em;padding:14px 30px;transform:rotate(-3deg);box-shadow:0 12px 28px rgba(165,14,20,.35);white-space:nowrap}
 .cta{position:absolute;height:120px;border-radius:20px;background:linear-gradient(90deg,#E1141B,#A50E14);color:#fff;display:flex;align-items:center;justify-content:center;font:700 48px Oswald;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 16px 36px rgba(165,14,20,.4)}
 .foot{position:absolute;left:0;right:0;text-align:center;font:600 25px Montserrat;color:#3A3A3A}
@@ -38,9 +38,9 @@ def frame(i,H,t,L):
     P=L['pad']; px,py,pw,ph=P
     bw=round(L['bh']*767/1079)
     h=(f'<div class="s" id="{i}" style="height:{H}px"><div class="ph"></div>'+snow(L['sn'],H,len(i))+
-       f'<div class="panel" style="left:{px}px;top:{py}px;width:{pw}px;height:{ph}px"></div>'
-       f'<div class="fl" style="left:{px+pw//2-24}px;top:{py-26}px">{FLAKE.format(s=52)}</div>'
-       f'<img class="bog" src="bogdan-hudi.png" style="height:{L["bh"]}px;left:{1080-L["br"]-bw}px;top:{H-L["bb"]-L["bh"]}px">'
+       f'<div class="panel" style="left:{px}px;top:{py}px;width:{pw}px;height:{ph}px"></div>'+
+       (f'<div class="fl" style="left:{px+pw//2-24}px;top:{py-70}px">{FLAKE.format(s=52)}</div>' if py>100 else '')+
+       f'<img class="bog" src="bogdan-hudi-fade.png" style="height:{L["bh"]}px;left:{1080-L["br"]-bw}px;top:{H-L["bb"]-L["bh"]}px">'
        f'<div class="lab" style="left:{px+48}px;top:{L["lt"]}px">{t["lab"]}</div>'
        f'<div class="h" style="left:{px+44}px;top:{L["ht"]}px;font-size:{L["hs"]}px">{t["h"]}</div>'
        f'<div class="scr" style="left:{px+70}px;top:{L["st"]}px;font-size:{L["ss"]}px">{t["scr"]}</div>'
@@ -51,7 +51,7 @@ def frame(i,H,t,L):
        f'<div class="foot" style="top:{L["ft"]}px">Тренер, кінезіотерапевт · <b>@konoplyanik2.0</b></div></div>')
     S.append((i,h))
 P45=dict(pad=(56,56,968,1238),sn=60,bh=720,br=-80,bb=170,lt=110,ht=160,hs=108,st=468,ss=64,subt=580,subs=30,pt=632,ps=38,rt=878,rs=34,ct=1040,ft=1186)
-P916=dict(pad=(56,236,968,1400),sn=90,bh=820,br=-120,bb=420,lt=300,ht=356,hs=110,st=670,ss=70,subt=790,subs=34,pt=848,ps=44,rt=1126,rs=38,ct=1330,ft=1474)
+P916=dict(pad=(56,236,968,1400),sn=90,bh=800,br=-120,bb=420,lt=300,ht=356,hs=110,st=670,ss=62,subt=790,subs=34,pt=848,ps=44,rt=1126,rs=38,ct=1330,ft=1474)
 for k in T:
     frame('l'+k.lower()+'45',1350,T[k],P45); frame('l'+k.lower()+'916',1920,T[k],P916)
 open(D+'/kl.html','w',encoding='utf-8').write(CSS+''.join(h for _,h in S)+'</body></html>')
