@@ -15,9 +15,11 @@ CSS = '''<!doctype html><html lang="uk"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@500;600;700;800&family=Marck+Script&display=block" rel="stylesheet">
 <style>*{margin:0;padding:0;box-sizing:border-box}body{background:#333}
 .s{position:relative;width:1080px;overflow:hidden;background:#0A0A0A;color:#fff;font-family:Montserrat;margin-bottom:20px}
+.ph{position:absolute;inset:0;background:url(fon.jpg) 62% 40%/cover;filter:saturate(1.15) brightness(1)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.8) 0%,rgba(10,10,10,.5) 40%,rgba(10,10,10,.05) 72%,rgba(10,10,10,0) 100%),linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,0) 28%,rgba(10,10,10,0) 55%,rgba(10,10,10,.75) 78%,#0A0A0A 96%)}
 .glow{position:absolute;inset:0;background:radial-gradient(900px 760px at 100% 0%,rgba(225,20,27,.55),rgba(92,10,13,.45) 40%,rgba(10,10,10,0) 72%),radial-gradient(700px 600px at 0% 100%,rgba(92,10,13,.35),rgba(10,10,10,0) 70%)}
 .snow i{position:absolute;border-radius:50%;background:#fff}
-.circ{position:absolute;border-radius:50%;background:url(lis.jpg) center/cover;box-shadow:0 0 0 10px rgba(225,20,27,.9),0 0 0 22px rgba(225,20,27,.18),0 30px 80px rgba(0,0,0,.6)}
+.circ{position:absolute;border-radius:50%;background:url(stezhka.jpg) center/cover;box-shadow:0 0 0 10px rgba(225,20,27,.9),0 0 0 22px rgba(225,20,27,.18),0 30px 80px rgba(0,0,0,.6)}
 .lab{position:absolute;left:72px;font:700 24px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:14px}
 .lab:before{content:'';border-left:18px solid #E1141B;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .h{position:absolute;left:68px;font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.96;text-shadow:0 6px 30px rgba(0,0,0,.5)}
@@ -38,7 +40,7 @@ T = json.load(open(D + '/text.json', encoding='utf-8'))
 S = []
 def frame(i, H, t, L):
     pts = ''.join(f'<div>{p}</div>' for p in t['pts'])
-    html = (f'<div class="s" id="{i}" style="height:{H}px"><div class="glow"></div>'
+    html = (f'<div class="s" id="{i}" style="height:{H}px"><div class="ph"></div><div class="shade"></div><div class="glow" style="opacity:.55"></div>'
         f'<div class="circ" style="width:{L["cd"]}px;height:{L["cd"]}px;right:{L["cr"]}px;top:{L["ct"]}px"></div>'
         + snow(L['sn'], H, len(i)) +
         f'<img class="bog" src="bogdan-hudi.png" style="height:{L["bh"]}px;right:{L["br"]}px;bottom:{L["bb"]}px">'
