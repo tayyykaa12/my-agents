@@ -50,8 +50,8 @@ def frame(i,H,t,L):
        f'<div class="cta" style="left:{px+28}px;width:{pw-56}px;top:{L["ct"]}px">{t["cta"]} →</div>'
        f'<div class="foot" style="top:{L["ft"]}px">Тренер, кінезіотерапевт · <b>@konoplyanik2.0</b></div></div>')
     S.append((i,h))
-P45=dict(pad=(56,56,968,1238),sn=60,bh=720,br=-80,bb=170,lt=110,ht=160,hs=108,st=468,ss=64,subt=578,subs=27,pt=626,ps=36,rt=950,rs=34,ct=1040,ft=1186)
-P916=dict(pad=(56,236,968,1400),sn=90,bh=800,br=-165,bb=420,lt=300,ht=356,hs=110,st=670,ss=62,subt=790,subs=31,pt=842,ps=42,rt=1216,rs=38,ct=1330,ft=1474)
+P45=dict(pad=(56,56,968,1238),sn=60,bh=720,br=-80,bb=170,lt=110,ht=160,hs=108,st=468,ss=64,subt=578,subs=27,pt=626,ps=36,rt=918,rs=42,ct=1040,ft=1186)
+P916=dict(pad=(56,236,968,1400),sn=90,bh=800,br=-165,bb=420,lt=300,ht=356,hs=110,st=670,ss=62,subt=790,subs=31,pt=842,ps=42,rt=1196,rs=46,ct=1330,ft=1474)
 for k in T:
     frame('l'+k.lower()+'45',1350,T[k],P45); frame('l'+k.lower()+'916',1920,T[k],P916)
 open(D+'/kl.html','w',encoding='utf-8').write(CSS+''.join(h for _,h in S)+'</body></html>')
