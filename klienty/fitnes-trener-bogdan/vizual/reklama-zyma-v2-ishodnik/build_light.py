@@ -1,7 +1,7 @@
 # Таргет Богдана, зима v3 «світла» (09.12.2026): засніжена ялинка + матова панель, за референсом директора
 import json, os, random
 D = os.path.dirname(os.path.abspath(__file__))
-T = json.load(open(D + '/text.json', encoding='utf-8'))
+T = json.load(open(D + '/text_light.json', encoding='utf-8'))
 FLAKE = '<svg viewBox="0 0 40 40" width="{s}" height="{s}"><g stroke="#C9CCD1" stroke-width="2.4" stroke-linecap="round"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17"/><path d="M15 6l5 4 5-4M15 34l5-4 5 4"/></g></svg>'
 CSS = '''<!doctype html><html lang="uk"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@500;600;700&family=Marck+Script&display=block" rel="stylesheet">
@@ -15,7 +15,7 @@ CSS = '''<!doctype html><html lang="uk"><head><meta charset="utf-8">
 .h .r{color:#E1141B}
 .scr{position:absolute;font-family:'Marck Script';color:#A50E14;transform:rotate(-6deg);white-space:nowrap}
 .sub{position:absolute;font:600 30px Montserrat;color:#3A3A3A}
-.pts{position:absolute;display:flex;flex-direction:column;gap:18px}
+.pts{position:absolute;display:flex;flex-direction:column;gap:13px}
 .pts div{font:700 var(--ps)/1.1 Montserrat;color:#0A0A0A;display:flex;align-items:center;gap:20px}
 .pts div:before{content:'';border-left:22px solid #E1141B;border-top:14px solid transparent;border-bottom:14px solid transparent;flex:none}
 .bog{position:absolute}
@@ -50,8 +50,8 @@ def frame(i,H,t,L):
        f'<div class="cta" style="left:{px+28}px;width:{pw-56}px;top:{L["ct"]}px">{t["cta"]} →</div>'
        f'<div class="foot" style="top:{L["ft"]}px">Тренер, кінезіотерапевт · <b>@konoplyanik2.0</b></div></div>')
     S.append((i,h))
-P45=dict(pad=(56,56,968,1238),sn=60,bh=720,br=-80,bb=170,lt=110,ht=160,hs=108,st=468,ss=64,subt=580,subs=30,pt=632,ps=38,rt=878,rs=34,ct=1040,ft=1186)
-P916=dict(pad=(56,236,968,1400),sn=90,bh=800,br=-120,bb=420,lt=300,ht=356,hs=110,st=670,ss=62,subt=790,subs=34,pt=848,ps=44,rt=1126,rs=38,ct=1330,ft=1474)
+P45=dict(pad=(56,56,968,1238),sn=60,bh=720,br=-80,bb=170,lt=110,ht=160,hs=108,st=468,ss=64,subt=578,subs=27,pt=626,ps=36,rt=950,rs=34,ct=1040,ft=1186)
+P916=dict(pad=(56,236,968,1400),sn=90,bh=800,br=-165,bb=420,lt=300,ht=356,hs=110,st=670,ss=62,subt=790,subs=31,pt=842,ps=42,rt=1216,rs=38,ct=1330,ft=1474)
 for k in T:
     frame('l'+k.lower()+'45',1350,T[k],P45); frame('l'+k.lower()+'916',1920,T[k],P916)
 open(D+'/kl.html','w',encoding='utf-8').write(CSS+''.join(h for _,h in S)+'</body></html>')
