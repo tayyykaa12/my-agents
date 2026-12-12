@@ -36,7 +36,7 @@
 
   /* ---------- Обкладинка ---------- */
   .bg12{position:absolute;right:-60px;top:250px;font:700 980px/0.8 'Oswald',sans-serif;color:rgba(225,20,27,.07);z-index:1;letter-spacing:-0.02em}
-  .display{font:700 calc(168px*var(--tt))/1.12 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.005em}
+  .display{font:700 calc(140px*var(--tt))/1.08 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.005em}
   .sub{font:600 calc(54px*var(--tt))/1.08 'Oswald',sans-serif;text-transform:uppercase;margin-top:calc(26px*var(--k))}
   .ribbon{width:140px;height:8px;background:linear-gradient(90deg,#E1141B,#A50E14);border-radius:2px;margin-top:calc(34px*var(--k))}
   .lead{font-weight:500;font-size:calc(var(--body) + 2px);line-height:var(--lh);margin-top:calc(30px*var(--k))}
@@ -94,6 +94,21 @@
   .nick{display:inline-flex;align-self:flex-start;align-items:center;gap:18px;margin-top:calc(34px*var(--k));
     border:3px solid #FFFFFF;border-radius:999px;padding:18px 36px 18px 26px;font:700 42px/1 'Montserrat',sans-serif}
   .nick svg{width:50px;height:50px}
+
+  #s6,#s7{--body:34px}
+  #s1 .content,#s6 .content,#s7 .content,#s1 .footer,#s6 .footer,#s7 .footer{left:72px;right:72px}
+  .nw{white-space:nowrap}
+  #s1 .bg12{display:none}
+  .photo{position:absolute;right:-100px;bottom:0;height:880px;z-index:1}
+  #s1 .lead,#s1 .places,#s1 .how,#s1 .sign{max-width:500px}
+  #s1 .places{grid-template-columns:1fr;gap:8px;margin-top:16px}
+  #s1 .how{padding:18px 22px;margin-top:16px}
+  #s1 .place{flex-direction:row;justify-content:flex-start;padding:6px 18px;gap:18px}
+  #s1 .place svg{width:56px;height:56px}
+  #s1 .sign{flex-direction:column;align-items:flex-start}
+  #s1 .sub{font-size:46px}
+  #s1 .lead{font-size:30px}
+  #s1 .script{font-size:50px}
 </style>
 </head>
 <body>
@@ -140,6 +155,7 @@
 <!-- ===================== 1. ОБКЛАДИНКА ===================== -->
 <section id="s1" class="haze-br">
   <div class="bg12">12</div>
+  <img class="photo" src="foto-10.png" alt="">
   <div class="content">
     <h1 class="display">Чому вага<br><span class="red">стоїть</span></h1>
     <p class="sub"><span class="red">12</span> перевірок, які проходиш за&nbsp;10&nbsp;хвилин</p>
@@ -154,7 +170,7 @@
       <svg><use href="#i-checked"/></svg>
       <p><b>Як проходити:</b> біля кожного пункту чесно постав «так» або «ні». Наприкінці побачиш, у якому блоці твоя причина.</p>
     </div>
-    <div class="sign">— <span class="script">Богдан Коноплянік</span><span>, тренер і кінезіотерапевт</span></div>
+    <div class="sign"><span class="script">Богдан Коноплянік</span><span>тренер і кінезіотерапевт</span></div>
   </div>
   <div class="footer"><span>@konoplyanik2.0</span><span>1 / 7</span></div>
 </section>
@@ -162,7 +178,7 @@
 <!-- ===================== 2. БЛОК 1, ПУНКТИ 1–3 ===================== -->
 <section id="s2" class="haze-tr">
   <div class="content">
-    <div class="meta"><span>Блок 1 / 3 · пункти 1–3</span><span class="progress"><i class="on"></i><i></i><i></i></span></div>
+    <div class="meta"><span>Блок 1 / 3 · пункти <span class="nw">1–3</span></span><span class="progress"><i class="on"></i><i></i><i></i></span></div>
     <h2 class="block-title"><span class="red">Тарілка:</span> скільки ти їси насправді</h2>
     <div class="items">
       <div class="item">
@@ -171,7 +187,7 @@
           <div class="title">Олію ти наливаєш «на&nbsp;око» і не записуєш.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">Столова ложка олії — 13–14&nbsp;г жиру і близько 120&nbsp;ккал. Три сковороди за день дають 360&nbsp;ккал, яких немає в жодному звіті. <b>Як перевірити: тиждень наливай олію столовою ложкою або змащуй сковороду силіконовим пензлем.</b></p>
+        <p class="text">Столова ложка олії&nbsp;— <span class="nw">13–14</span>&nbsp;г жиру і близько 120&nbsp;ккал. Три сковороди за день дають 360&nbsp;ккал, яких немає в жодному звіті. <b>Як перевірити: тиждень наливай олію столовою ложкою або змащуй сковороду силіконовим пензлем.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -179,7 +195,7 @@
           <div class="title">Ти п'єш калорії.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">Раф 350&nbsp;мл — близько 300&nbsp;ккал, лате 400&nbsp;мл із сиропом — 250, склянка апельсинового соку — 110, келих вина — 120–130. Рідина майже не насичує, тому ці калорії йдуть поверх звичайної їжі. <b>Почни з сиропу: мінус 60–70&nbsp;ккал із кожної чашки.</b></p>
+        <p class="text">Раф 350&nbsp;мл&nbsp;— близько 300&nbsp;ккал, лате 400&nbsp;мл із сиропом&nbsp;— 250, склянка апельсинового соку&nbsp;— 110, келих вина&nbsp;— <span class="nw">120–130</span>. Рідина майже не насичує, тому ці калорії йдуть поверх звичайної їжі. <b>Почни з сиропу: мінус <span class="nw">60–70</span>&nbsp;ккал із кожної чашки.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -187,7 +203,7 @@
           <div class="title">Ти перекушуєш на ходу і пробуєш.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">Жменя горіхів, поки закипає чайник. Шматочок сиру, поки ріжеш салат. Ложка соусу «перевірити сіль». За день набирається 150–300&nbsp;ккал, і жодна з них не відчувається як їжа. <b>Правило: все, що з'їла стоячи, теж записуєш.</b></p>
+        <p class="text">Жменя горіхів, поки закипає чайник. Шматочок сиру, поки ріжеш салат. Ложка соусу «перевірити сіль». За день набирається <span class="nw">150–300</span>&nbsp;ккал, і жодна з них не відчувається як їжа. <b>Правило: все, що з'їла стоячи, теж записуєш.</b></p>
       </div>
     </div>
   </div>
@@ -197,7 +213,7 @@
 <!-- ===================== 3. БЛОК 1, ПУНКТИ 4–6 ===================== -->
 <section id="s3" class="haze-bl">
   <div class="content">
-    <div class="meta"><span>Блок 1 / 3 · пункти 4–6</span><span class="progress"><i class="on"></i><i></i><i></i></span></div>
+    <div class="meta"><span>Блок 1 / 3 · пункти <span class="nw">4–6</span></span><span class="progress"><i class="on"></i><i></i><i></i></span></div>
     <h2 class="block-title"><span class="red">Тарілка</span></h2>
     <div class="items">
       <div class="item">
@@ -206,7 +222,7 @@
           <div class="title">Твої вихідні не схожі на будні.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">П'ять буднів по −400&nbsp;ккал — це −2000 за тиждень. Субота з піцою і неділя в гостях по +1000 — і тиждень закінчується в нулі. <b>Заплануй на вихідні одну вільну їжу замість двох вільних днів.</b></p>
+        <p class="text">П'ять буднів по −400&nbsp;ккал&nbsp;— це −2000 за тиждень. Субота з піцою і неділя в гостях по +1000&nbsp;— і тиждень закінчується в нулі. <b>Заплануй на вихідні одну вільну їжу замість двох вільних днів.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -214,7 +230,7 @@
           <div class="title">У половині твоїх прийомів їжі майже немає білка.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">Вівсянка на воді, гречка з овочами, салат на вечерю — за день це може бути менше 40&nbsp;г білка. Без нього голод повертається через 2&nbsp;години, а на дефіциті тіло віддає м'язи разом із жиром. <b>Орієнтир — 25–30&nbsp;г білка в кожному основному прийомі: 2&nbsp;яйця і 100&nbsp;г сиру 5% на сніданок, 150&nbsp;г курячого філе в обід.</b></p>
+        <p class="text">Вівсянка на воді, гречка з овочами, салат на вечерю&nbsp;— за день це може бути менше 40&nbsp;г білка. Без нього голод повертається через 2&nbsp;години, а на дефіциті тіло віддає м'язи разом із жиром. <b>Орієнтир&nbsp;— <span class="nw">25–30</span>&nbsp;г білка в кожному основному прийомі: 2&nbsp;яйця і 100&nbsp;г сиру 5% на сніданок, 150&nbsp;г курячого філе в обід.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -222,7 +238,7 @@
           <div class="title">Ти їси занадто мало.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">1000–1200&nbsp;ккал на буднях здаються дисципліною. Але такий голод довго не тримається ні в кого: десь на третій-четвертий день він забирає своє з надлишком, найчастіше ввечері або у вихідні. <b>Робочий дефіцит — 300–500&nbsp;ккал від твоєї норми, а не половина тарілки.</b></p>
+        <p class="text"><span class="nw">1000–1200</span>&nbsp;ккал на буднях здаються дисципліною. Але такий голод довго не тримається ні в кого: десь на третій-четвертий день він забирає своє з надлишком, найчастіше ввечері або у вихідні. <b>Робочий дефіцит&nbsp;— <span class="nw">300–500</span>&nbsp;ккал від твоєї норми, а не половина тарілки.</b></p>
       </div>
     </div>
   </div>
@@ -232,7 +248,7 @@
 <!-- ===================== 4. БЛОК 2, ПУНКТИ 7–9 ===================== -->
 <section id="s4" class="haze-tr">
   <div class="content">
-    <div class="meta"><span>Блок 2 / 3 · пункти 7–9</span><span class="progress"><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="meta"><span>Блок 2 / 3 · пункти <span class="nw">7–9</span></span><span class="progress"><i class="on"></i><i class="on"></i><i></i></span></div>
     <h2 class="block-title"><span class="red">Ваги:</span> вага йде, але її не видно</h2>
     <div class="items">
       <div class="item">
@@ -241,7 +257,7 @@
           <div class="title">Ти порівнюєш окремі дні.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">Солона вечеря чи суші — плюс 0,5–1&nbsp;кг води наступного ранку. Порівняла таку суботу з минулим вівторком — і здається, що все стоїть. <b>Зважуйся щоранку після туалету, до їжі, рахуй середнє за 7&nbsp;днів і порівнюй середні між собою.</b></p>
+        <p class="text">Солона вечеря чи суші&nbsp;— плюс <span class="nw">0,5–1</span>&nbsp;кг води наступного ранку. Порівняла таку суботу з минулим вівторком&nbsp;— і здається, що все стоїть. <b>Зважуйся щоранку після туалету, до їжі, рахуй середнє за 7&nbsp;днів і порівнюй середні між собою.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -249,7 +265,7 @@
           <div class="title">Ти зважуєшся в тиждень перед менструацією.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">За кілька днів до циклу тіло затримує воду, і вага буває вищою на 0,5–2&nbsp;кг. Жир за цей час не з'являється. <b>Порівнюй цей тиждень із таким самим тижнем минулого місяця.</b></p>
+        <p class="text">За кілька днів до циклу тіло затримує воду, і вага буває вищою на <span class="nw">0,5–2</span>&nbsp;кг. Жир за цей час не з'являється. <b>Порівнюй цей тиждень із таким самим тижнем минулого місяця.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -257,7 +273,7 @@
           <div class="title">Ти нещодавно почала силові або змінила програму.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">Після нового навантаження м'язи запасають більше глікогену, а кожен грам глікогену тримає близько 3&nbsp;г води. Перші 2–4 тижні ваги можуть стояти, коли талія вже меншає. <b>Раз на тиждень вранці міряй талію стрічкою на рівні пупка.</b></p>
+        <p class="text">Після нового навантаження м'язи запасають більше глікогену, а кожен грам глікогену тримає близько 3&nbsp;г води. Перші <span class="nw">2–4</span> тижні ваги можуть стояти, коли талія вже меншає. <b>Раз на тиждень вранці міряй талію стрічкою на рівні пупка.</b></p>
       </div>
     </div>
   </div>
@@ -267,7 +283,7 @@
 <!-- ===================== 5. БЛОК 3, ПУНКТИ 10–12 ===================== -->
 <section id="s5" class="haze-bl">
   <div class="content">
-    <div class="meta"><span>Блок 3 / 3 · пункти 10–12</span><span class="progress"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    <div class="meta"><span>Блок 3 / 3 · пункти <span class="nw">10–12</span></span><span class="progress"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
     <h2 class="block-title"><span class="red">Поза тарілкою</span></h2>
     <div class="items">
       <div class="item">
@@ -276,7 +292,7 @@
           <div class="title">Ти стала менше ходити.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">На дефіциті тіло економить на рухах, яких ти не помічаєш: частіше сідаєш, менше ходиш, обираєш ліфт. Було 8000 кроків, стало 4000 — мінус 160–200&nbsp;ккал на день, майже половина дефіциту. <b>Відкрий у телефоні середнє за місяць до старту і порівняй із теперішнім.</b></p>
+        <p class="text">На дефіциті тіло економить на рухах, яких ти не помічаєш: частіше сідаєш, менше ходиш, обираєш ліфт. Було 8000 кроків, стало 4000&nbsp;— мінус <span class="nw">160–200</span>&nbsp;ккал на день, майже половина дефіциту. <b>Відкрий у телефоні середнє за місяць до старту і порівняй із теперішнім.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -284,7 +300,7 @@
           <div class="title">Ти «відпрацьовуєш» їжу кардіо і віриш браслету.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">Пульс браслет міряє пристойно, а калорії — ні: у перевірці 7 популярних моделей (Стенфорд, 2017) похибка витрати була від 27 до 93%. Браслет пише «спалено 500», ти з'їдаєш за це перекус, а реально могла витратити 300. <b>Тренування вважай бонусом до дефіциту, а не дозволом на десерт.</b></p>
+        <p class="text">Пульс браслет міряє пристойно, а калорії&nbsp;— ні: у перевірці 7 популярних моделей (Стенфорд, 2017) похибка витрати була від 27 до 93%. Браслет пише «спалено 500», ти з'їдаєш за це перекус, а реально могла витратити 300. <b>Тренування вважай бонусом до дефіциту, а не дозволом на десерт.</b></p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -292,7 +308,7 @@
           <div class="title">Ти спиш менше 6&nbsp;годин або ночі рвані.</div>
           <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
         </div>
-        <p class="text">У дослідженні 2010 року ті самі люди худнули на однаковому дефіциті двічі: з 8,5 години сну і з 5,5. Після коротких ночей жиру в мінусі на вагах було на 55% менше, а голод — сильнішим щодня. Після ночі з тривогами сон не завжди в твоїх руках. <b>Тоді на наступний день — вечеря з білком і 20&nbsp;хвилин денного відпочинку, якщо є змога.</b></p>
+        <p class="text">У дослідженні 2010 року ті самі люди худнули на однаковому дефіциті двічі: з 8,5 години сну і з 5,5. Після коротких ночей жиру в мінусі на вагах було на 55% менше, а голод&nbsp;— сильнішим щодня. Після ночі з тривогами сон не завжди в твоїх руках. <b>Тоді на наступний день&nbsp;— вечеря з білком і 20&nbsp;хвилин денного відпочинку, якщо є змога.</b></p>
       </div>
     </div>
   </div>
@@ -305,19 +321,19 @@
     <h2 class="page-title">Що показав твій <span class="red">результат</span></h2>
     <div class="cards">
       <div class="card">
-        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">1–4</span></h3></div>
-        <p>Дефіцит є на папері, але не в тарілці. Їсти менше не потрібно — спершу побач, що ти вже їси.</p>
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red"><span class="nw">1–4</span></span></h3></div>
+        <p>Дефіцит є на папері, але не в тарілці. Їсти менше не потрібно&nbsp;— спершу побач, що ти вже їси.</p>
       </div>
       <div class="card">
-        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">5–6</span></h3></div>
-        <p>Їжі замало, і тіло відповідає голодом і зривами. Тут крок — додати білок і 200–300&nbsp;ккал, а не урізати.</p>
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red"><span class="nw">5–6</span></span></h3></div>
+        <p>Їжі замало, і тіло відповідає голодом і зривами. Тут крок&nbsp;— додати білок і <span class="nw">200–300</span>&nbsp;ккал, а не урізати.</p>
       </div>
       <div class="card">
-        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">7–9</span></h3></div>
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red"><span class="nw">7–9</span></span></h3></div>
         <p>Вага, найімовірніше, не стоїть. Її ховає вода. Два тижні нічого не змінюй у плані, рахуй середню вагу за тиждень і міряй талію.</p>
       </div>
       <div class="card">
-        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">10–12</span></h3></div>
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red"><span class="nw">10–12</span></span></h3></div>
         <p>Тарілка в порядку, дефіцит губиться в рухах і сні. Тут допомагає не нова дієта, а кроки, тренування без «відпрацювання» і режим, підлаштований під твої ночі.</p>
       </div>
       <div class="card all">
@@ -334,7 +350,7 @@
   <div class="content">
     <div class="doc">
       <div class="doc-head"><svg><use href="#i-clipboard"/></svg><h2>Коли до лікаря</h2></div>
-      <p>Якщо всі 12 пунктів чесно «ні», а середня вага стоїть більше 6&nbsp;тижнів, або з'явилися постійна втома, мерзлякуватість, випадіння волосся, набряки, чи ти почала приймати нові ліки, — покажи це терапевту. Він вирішить, чи потрібен аналіз на ТТГ (гормон щитоподібної залози) та інші обстеження.</p>
+      <p>Якщо всі 12 пунктів чесно «ні», а середня вага стоїть більше 6&nbsp;тижнів, або з'явилися постійна втома, мерзлякуватість, випадіння волосся, набряки, чи ти почала приймати нові ліки,&nbsp;— покажи це терапевту. Він вирішить, чи потрібен аналіз на ТТГ (гормон щитоподібної залози) та інші обстеження.</p>
     </div>
     <div class="next">
       <div class="ribbon"></div>
