@@ -48,7 +48,7 @@ def frame(i,H,t,L):
        (f'<div class="fl" style="left:{px+pw//2-24}px;top:{py-70}px">{FLAKE.format(s=52)}</div>' if py>100 else '')+
        f'<img class="bog" src="bogdan-hudi-fade.png" style="height:{L["bh"]}px;left:{1080-L["br"]-bw}px;top:{H-L["bb"]-L["bh"]}px">'
        f'<div class="lab" style="left:{px+48}px;top:{L["lt"]}px">{t["lab"]}</div>'
-       f'<div class="h" style="left:{px+44}px;top:{L["ht"]}px;font-size:{L["hs"]}px">{t["h"]}</div>'
+       f'<div class="h" style="left:{px+44}px;top:{L["ht"]}px;font-size:{round(L["hs"]*t.get("hsk",1))}px">{t["h"]}</div>'
        f'<div class="scr" style="left:{px+70}px;top:{L["st"]}px;font-size:{L["ss"]}px">{t["scr"]}</div>'
        f'<div class="sub" style="left:{px+48}px;top:{L["subt"]}px;font-size:{L["subs"]}px">{t["sub"]}</div>'
        f'<div class="pts" style="left:{px+48}px;top:{L["pt"]}px;--ps:{L["ps"]}px">{pts}</div>'
