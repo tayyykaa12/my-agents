@@ -15,7 +15,9 @@ CSS = '''<!doctype html><html lang="uk"><head><meta charset="utf-8">
 .h .r{color:#E1141B}
 .scr{position:absolute;font-family:'Marck Script';color:#A50E14;transform:rotate(-4deg);white-space:nowrap}
 .sub{position:absolute;font:500 26px Montserrat;color:#555;letter-spacing:.01em}
-.pts{position:absolute;display:flex;flex-direction:column;gap:18px}
+.pts{position:absolute;display:flex;flex-direction:column;gap:14px}
+.lim{position:absolute;font:600 var(--ls) Montserrat;color:#E1141B;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.lim:before{content:'';width:12px;height:12px;border-radius:50%;background:#E1141B}
 .pts div{font:600 var(--ps)/1.18 Montserrat;color:#141414;display:flex;align-items:flex-start;gap:18px}
 .pts div:before{content:'';flex:none;width:calc(var(--ps)*.95);height:calc(var(--ps)*.95);margin-top:calc(var(--ps)*.1);border-radius:50%;background:#E1141B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
 .bog{position:absolute}
@@ -52,11 +54,12 @@ def frame(i,H,t,L):
        f'<div class="pts" style="left:{px+48}px;top:{L["pt"]}px;--ps:{L["ps"]}px">{pts}</div>'
        f'<div class="rule" style="left:{px+48}px;width:{L["rw"]}px;top:{L["dt"]-24}px"></div>'
        f'<div class="disc" style="left:{px+48}px;top:{L["dt"]}px;--ds:{L["ds"]}px"><b>−30%</b><span>{t["disc"]}</span></div>'
+       f'<div class="lim" style="left:{px+48}px;top:{L["lt2"]}px;--ls:{L["ls"]}px">{t.get("lim","")}</div>'
        f'<div class="cta" style="left:{px+44}px;width:{pw-88}px;top:{L["ct"]}px;height:{L["ch"]}px;--ch:{L["ch"]}px;--cs:{L["cs"]}px">{t["cta"]}<i>→</i></div>'
        f'<div class="foot" style="top:{L["ft"]}px">Тренер, кінезіотерапевт · <b>@konoplyanik2.0</b></div></div>')
     S.append((i,h))
-P45=dict(pad=(56,56,968,1238),sn=50,bh=720,br=-80,bb=170,lt=116,ht=166,hs=94,st=440,ss=52,subt=540,subs=26,pt=592,ps=31,rw=470,dt=930,ds=96,ct=1068,ch=108,cs=38,ft=1210)
-P916=dict(pad=(56,236,968,1400),sn=80,bh=800,br=-165,bb=420,lt=306,ht=360,hs=104,st=664,ss=56,subt=770,subs=29,pt=826,ps=37,rw=500,dt=1210,ds=110,ct=1376,ch=120,cs=42,ft=1532)
+P45=dict(pad=(56,56,968,1238),sn=50,bh=720,br=-80,bb=170,lt=116,ht=166,hs=94,st=440,ss=52,subt=500,subs=26,pt=548,ps=29,rw=470,dt=904,ds=92,lt2=1008,ls=26,ct=1074,ch=104,cs=38,ft=1212)
+P916=dict(pad=(56,236,968,1400),sn=80,bh=800,br=-165,bb=420,lt=306,ht=360,hs=104,st=664,ss=56,subt=730,subs=29,pt=782,ps=34,rw=500,dt=1188,ds=104,lt2=1306,ls=30,ct=1384,ch=116,cs=42,ft=1532)
 for k in T:
     frame('l'+k.lower()+'45',1350,T[k],P45); frame('l'+k.lower()+'916',1920,T[k],P916)
 open(D+'/kl.html','w',encoding='utf-8').write(CSS+''.join(h for _,h in S)+'</body></html>')
