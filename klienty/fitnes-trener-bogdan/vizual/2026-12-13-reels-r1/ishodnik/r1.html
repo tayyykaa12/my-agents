@@ -1,0 +1,118 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0A0A0A;font-family:Oswald,sans-serif;color:#fff}
+.hz{position:absolute;inset:0}
+#hzc{background:radial-gradient(circle at 100% 0%,rgba(92,10,13,.95) 0,rgba(92,10,13,0) 55%)}
+#hzv{background:radial-gradient(ellipse at 50% 45%,rgba(92,10,13,0) 35%,rgba(92,10,13,.9) 85%,rgba(120,10,16,1) 100%)}
+#stage{position:absolute;inset:0}
+.ln{position:absolute;left:60px;width:880px;text-align:center;font-weight:700;font-size:100px;line-height:1.05;text-transform:uppercase;letter-spacing:.005em;will-change:transform,filter,opacity}
+.r{color:#E1141B}
+#plate{position:absolute;left:180px;top:300px;width:640px;height:170px;background:#161616;border:2px solid #2E2E2E;border-radius:6px;overflow:hidden}
+#day{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700}
+#dots{position:absolute;left:180px;top:500px;width:640px;display:flex;justify-content:center;gap:34px}
+#dots i{width:18px;height:18px;border-radius:50%;background:#2E2E2E;display:block}
+.ic{position:absolute;left:0;top:0;fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="v"><div class="hz" id="hzc"></div><div class="hz" id="hzv"></div>
+<div id="stage">
+<div id="plate"><div id="day">ПОНЕДІЛОК</div></div>
+<div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ln" id="h1" style="top:440px">ТВІЙ ТИЖДЕНЬ</div>
+<div class="ln" id="h2" style="top:550px">ЛАМАЄТЬСЯ</div>
+<div class="ln" id="h3" style="top:660px">В ОДИН І ТОЙ<br>САМИЙ ДЕНЬ.</div>
+<div class="ln r" id="h4" style="top:900px;font-size:130px">ВГАДАЮ?</div>
+<div class="ln" id="m1" style="top:600px">«ВСЕ. ВІДТЕПЕР —<br>ТІЛЬКИ</div>
+<div class="ln r" id="m2" style="top:830px;font-size:120px">САЛАТИ»</div>
+<div class="ln" id="w1" style="top:600px">НА ОБІД —<br>ЛИСТЯ САЛАТУ</div>
+<div class="ln" id="w2" style="top:840px">О <span class="r" id="t17">17:00</span> — ВСЕ<br>З ШУХЛЯДИ</div>
+<div class="ln" id="f1" style="top:600px">ПІЦА О 23:00 І</div>
+<div class="ln" id="f2" style="top:720px;font-size:88px">«ЦЕЙ ТИЖДЕНЬ<br>УЖЕ НЕ <span class="r">РАХУЄТЬСЯ</span>»</div>
+<div class="ln" id="s1" style="top:650px">«ПОЧНУ З<br><span class="r">ПОНЕДІЛКА</span>»</div>
+<div class="ln" id="a1" style="top:450px;font-size:88px">ДУМАЄШ, П'ЯТНИЦЯ?</div>
+<div class="ln" id="a2" style="top:570px;font-size:150px">НІ.</div>
+<div class="ln" id="a3" style="top:770px"><span class="r">СЕРЕДА</span>, ОБІД ІЗ<br>ЛИСТЯ САЛАТУ</div>
+<div class="ln" id="e1" style="top:450px">НА ЯКОМУ ДНІ<br>ЛАМАЄТЬСЯ <span class="r">ТВІЙ</span><br>ТИЖДЕНЬ?</div>
+<div class="ln" id="e2" style="top:800px;font-size:64px;color:#B3B3B3">НАПИШИ В КОМЕНТАРЯХ</div>
+<svg class="ic" id="iPlate" width="1080" height="1920"><g transform="translate(500,1120)"><ellipse cx="0" cy="0" rx="150" ry="62"/><ellipse cx="0" cy="0" rx="100" ry="38"/><path d="M-60 -6 q30 -40 60 -6 q-30 22 -60 6z"/><path d="M-10 4 q34 -36 66 -2 q-34 20 -66 2z"/><path d="M-40 18 q24 -26 50 -2 q-26 16 -50 2z"/></g></svg>
+<svg class="ic" id="iDrawer" width="1080" height="1920"><g transform="translate(500,1250)"><rect x="-170" y="-40" width="340" height="110" rx="6"/><path d="M-40 15 h80"/><g id="wr"><path d="M-110 -60 l30 -10 l20 25 l-34 10z"/><path d="M-20 -80 l36 0 l4 30 l-40 2z"/><path d="M70 -62 l34 8 l-6 30 l-34 -8z"/><path d="M-60 -110 l26 -14 l14 24 l-26 14z"/></g></g></svg>
+<svg class="ic" id="iPizza" width="1080" height="1920"><g transform="translate(500,1200)"><rect x="-160" y="-30" width="320" height="70" rx="4"/><g id="lid"><path d="M-160 -30 L160 -30 L160 -44 L-160 -44 Z"/></g><circle cx="0" cy="5" r="18"/></g></svg>
+<svg class="ic" id="iGhost" width="1080" height="1920" style="stroke:#fff"><g transform="translate(500,380)"><rect x="-130" y="-30" width="260" height="60" rx="4"/><circle cx="0" cy="0" r="14"/><path id="strike" d="M-170 40 L170 -40" style="stroke-dasharray:380;"/></g></svg>
+<svg class="ic" id="iBub" width="1080" height="1920"><g transform="translate(500,1110)"><path d="M-80 -60 h160 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-90 l-40 34 v-34 h-30 a20 20 0 0 1 -20 -20 v-80 a20 20 0 0 1 20 -20z"/><circle cx="-40" cy="0" r="6" fill="#fff"/><circle cx="0" cy="0" r="6" fill="#fff"/><circle cx="40" cy="0" r="6" fill="#fff"/></g></svg>
+</div></div>
+<script>
+window.END=16;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const back=p=>{const c=1.70158*0.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+function word(el,t,t0,t1,o={}){ // appear from blur at t0, vanish at t1
+  let p=cl((t-t0)/0.2), q=t1==null?0:cl((t-t1)/0.15);
+  let op=p*(1-q), bl=20*(1-p)+14*q, sc=(o.pop?(1.3-0.3*cl((t-t0)/0.15)):(0.9+0.1*p))*(1+(o.blowout?0.15:0.05)*q);
+  let rot=o.sway&&t>=t0?2*Math.sin((t-t0)*18):0;
+  if(o.breath&&p>=1)sc*=1+0.01*Math.sin(t*Math.PI*4);
+  el.style.opacity=t<t0?0:op; el.style.filter=`blur(${bl}px)`; el.style.transform=`scale(${sc}) rotate(${rot}deg)`;
+}
+function drop(el,t,t0,t1,dx=0,extra=''){ if(t<t0||(t1!=null&&t>=t1)){el.style.opacity=0;return}
+  const p=cl((t-t0)/0.3), y=(1-back(p))*-500; const q=t1==null?0:cl((t-(t1-0.15))/0.15);
+  el.style.opacity=1-q; el.style.transform=`translate(${dx}px,${y}px) ${extra}`;}
+const days=['ПОНЕДІЛОК','ВІВТОРОК','СЕРЕДА','ЧЕТВЕР',"П'ЯТНИЦЯ",'СУБОТА','НЕДІЛЯ'];
+const dotsEl=[...document.querySelectorAll('#dots i')];
+function setT(t){
+  const black=t>=11.5&&t<12;
+  // haze
+  const vig=(t<2.0?1:t<2.2?1-(t-2)/0.2:0)+(t>=14?cl((t-14)/0.2):0);
+  const pulse=0.85+0.15*Math.abs(Math.cos(t*Math.PI*2));
+  $('hzv').style.opacity=black?0:vig*pulse; $('hzc').style.opacity=black?0:(t<12?1-vig:(t<14?0.6:1-vig));
+  // shake
+  const sh=t>=2&&t<2.2?6*Math.sin(t*120):0; $('stage').style.transform=`translate(${sh}px,${sh*0.6}px)`;
+  // hook
+  ['h1','h2','h3'].forEach((id,i)=>word($(id),t,i*0.5,2.0,{blowout:1}));
+  word($('h4'),t,1.5,2.0,{pop:1,sway:1,blowout:1});
+  // plate
+  const pl=$('plate'), dt=$('dots');
+  if(t<2||t>=11.5){pl.style.opacity=0;dt.style.opacity=0}else{
+    const p=cl((t-2)/0.3); const y=(1-back(p))*-420; pl.style.opacity=1; pl.style.transform=`translateY(${y}px)`;
+    dt.style.opacity=cl((t-2.1)/0.2);
+    let idx, name, sq=1, bl=0;
+    const flips=[[4.5,2],[7.0,4],[9.5,6]];
+    idx=0; for(const [ft,i] of flips) if(t>=ft) idx=i;
+    name=days[idx];
+    for(const [ft,i] of flips){ if(t>=ft-0.125&&t<ft+0.125){ sq=Math.abs((t-ft)/0.125); } }
+    let run=-1;
+    if(t>=10.5&&t<11.3){ const k=(t-10.5)/0.8; const pos=6+Math.floor(k*8); name=days[pos%7]; run=pos%7; bl=8; sq=1; }
+    if(t>=11.3){ name=days[0]; run=0; }
+    $('day').textContent=name; $('day').style.transform=`scaleY(${sq})`; $('day').style.filter=`blur(${bl}px)`;
+    const act=run>=0?run:idx;
+    dotsEl.forEach((d,i)=>{d.style.background=i===act?'#E1141B':(run<0&&i<act?'#B3B3B3':'#2E2E2E')});
+  }
+  // Monday
+  word($('m1'),t,2.5,4.5,{breath:1}); word($('m2'),t,3.0,4.5,{breath:1});
+  // Wednesday
+  word($('w1'),t,4.5,7.0); word($('w2'),t,5.5,7.0);
+  const bl17=(t>=6&&t<6.2)||(t>=6.5&&t<6.7)?0.4:1; $('t17').style.opacity=bl17;
+  // Friday
+  word($('f1'),t,7.0,9.5); word($('f2'),t,7.5,9.5);
+  // Sunday
+  word($('s1'),t,9.5,11.5);
+  // Answer
+  word($('a1'),t,12.0,14.0); word($('a2'),t,12.5,14.0,{pop:1}); word($('a3'),t,12.5,14.0);
+  // Final
+  word($('e1'),t,14.0,null); word($('e2'),t,14.5,null);
+  if(t>=14){dt.style.opacity=cl((t-14.1)/0.2);dt.style.transform='translateY(440px)';pl.style.opacity=0;dotsEl.forEach(d=>d.style.background='#B3B3B3')} else dt.style.transform='';
+  // icons
+  if(t>=4.5&&t<5.8){ const out=cl((t-5.5)/0.3); drop($('iPlate'),t,4.5,null,-out*700); $('iPlate').style.opacity=1-out; }
+  else if(t>=12.5&&t<14){ drop($('iPlate'),t,12.5,14.0); if(t>13)$('iPlate').style.opacity=1-0.3*cl((t-13)/1); }
+  else $('iPlate').style.opacity=0;
+  const dr=$('iDrawer'); if(t>=5.5&&t<7.0){ const p=cl((t-5.5)/0.3); dr.style.opacity=1; dr.style.transform=`translateX(${(1-back(p))*600}px)`;
+    const w=cl((t-5.75)/0.3); $('wr').style.opacity=w; $('wr').setAttribute('transform',`translate(0,${-w*20})`);} else dr.style.opacity=0;
+  drop($('iPizza'),t,6.7,9.5); if(t>=6.7&&t<9.5){ const sw=t>=8?3*Math.sin((t-8)*Math.PI*2):0; $('iPizza').style.transform+=` rotate(${sw}deg)`; $('iPizza').style.transformOrigin='500px 1200px';
+    const lo=cl((t-7.5)/0.25); $('lid').setAttribute('transform',`rotate(${-lo*22} -160 -30)`);}
+  const g=$('iGhost'); g.style.opacity=t>=12&&t<14?0.25*cl((t-12)/0.2)*(1-cl((t-13.85)/0.15)):0; $('strike').style.strokeDashoffset=380*(1-cl((t-12.5)/0.15));
+  drop($('iBub'),t,14.5,null,0); if(t>=14.5){ const s=t>=15&&t<15.3?1+0.08*Math.sin((t-15)/0.3*Math.PI):1; $('iBub').style.transform+=` scale(${s})`; $('iBub').style.transformOrigin='500px 1110px';}
+  if(t>=15.5) setT.freeze=true;
+  $('stage').style.opacity=black?0:1;
+}
+setT(0);
+</script>
