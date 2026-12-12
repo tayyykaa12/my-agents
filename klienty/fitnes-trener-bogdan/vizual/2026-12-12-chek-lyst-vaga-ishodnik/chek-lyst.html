@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Чек-лист «Чому вага стоїть. 12 перевірок» — 7 сторінок 1080×1350</title>
+<!-- fitnes-trener-bogdan · лід-магніт для Instagram Direct · 2026-12-12
+     Палітра: #0A0A0A фон, #E1141B акцент, #A50E14 рамки/градієнт, #FFFFFF текст, #B3B3B3 підписи,
+     нейтральні з брендбуку: #161616 плашки, #2E2E2E розділювачі.
+     Шрифти: Oswald (заголовки), Montserrat (текст), Marck Script (тільки підпис «Богдан Коноплянік»). OFL, Google Fonts.
+     Скриншот: чекати document.body.dataset.fit === "done" (після завантаження шрифтів і автопідгонки),
+     потім screenshot кожного section#s1…#s7. Якщо section має data-fit="overflow" — текст не влазить, див. консоль. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@500;700&family=Marck+Script&display=block" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#3a3a3a}
+  body{font-family:'Montserrat',sans-serif;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;-webkit-font-smoothing:antialiased}
+
+  section{
+    width:1080px;height:1350px;flex:none;position:relative;overflow:hidden;background:#0A0A0A;
+    --k:1; --body:30px; --lh:1.3; --tt:1;
+  }
+  section::before{content:"";position:absolute;inset:0;pointer-events:none}
+  .haze-tr::before{background:radial-gradient(circle at 105% -5%,rgba(165,14,20,.42) 0,rgba(165,14,20,0) 52%)}
+  .haze-tl::before{background:radial-gradient(circle at -5% -5%,rgba(165,14,20,.42) 0,rgba(165,14,20,0) 52%)}
+  .haze-br::before{background:radial-gradient(circle at 105% 105%,rgba(165,14,20,.45) 0,rgba(165,14,20,0) 55%)}
+  .haze-bl::before{background:radial-gradient(circle at -5% 105%,rgba(165,14,20,.42) 0,rgba(165,14,20,0) 52%)}
+
+  .content{position:absolute;left:60px;right:60px;top:56px;bottom:96px;display:flex;flex-direction:column;overflow:hidden;z-index:2}
+  .content>*{flex-shrink:0}
+  .footer{position:absolute;left:60px;right:60px;bottom:34px;display:flex;justify-content:space-between;align-items:center;
+    font:500 26px/1 'Montserrat',sans-serif;color:#B3B3B3;z-index:2}
+  .red{color:#E1141B}
+  b{font-weight:700}
+
+  /* ---------- Обкладинка ---------- */
+  .bg12{position:absolute;right:-60px;top:250px;font:700 980px/0.8 'Oswald',sans-serif;color:rgba(225,20,27,.07);z-index:1;letter-spacing:-0.02em}
+  .display{font:700 calc(168px*var(--tt))/1.12 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.005em}
+  .sub{font:600 calc(54px*var(--tt))/1.08 'Oswald',sans-serif;text-transform:uppercase;margin-top:calc(26px*var(--k))}
+  .ribbon{width:140px;height:8px;background:linear-gradient(90deg,#E1141B,#A50E14);border-radius:2px;margin-top:calc(34px*var(--k))}
+  .lead{font-weight:500;font-size:calc(var(--body) + 2px);line-height:var(--lh);margin-top:calc(30px*var(--k))}
+  .places{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:calc(24px*var(--k))}
+  .place{background:#161616;border:2px solid #2E2E2E;border-radius:6px;padding:calc(22px*var(--k)) 20px;display:flex;flex-direction:column;align-items:center;gap:calc(14px*var(--k))}
+  .place svg{width:84px;height:84px}
+  .place span{font:700 30px/1.1 'Montserrat',sans-serif;text-align:center}
+  .how{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;border:2px solid #A50E14;border-radius:6px;
+    padding:calc(26px*var(--k)) 28px;margin-top:calc(30px*var(--k))}
+  .how svg{width:64px;height:64px}
+  .how p{font-weight:500;font-size:var(--body);line-height:var(--lh)}
+  .sign{margin-top:auto;padding-top:calc(24px*var(--k));display:flex;align-items:baseline;flex-wrap:wrap;gap:0 4px;
+    font:500 30px/1.2 'Montserrat',sans-serif;color:#B3B3B3}
+  .script{font-family:'Marck Script',cursive;font-size:58px;color:#FFFFFF;line-height:1}
+
+  /* ---------- Сторінки з пунктами ---------- */
+  .meta{display:flex;justify-content:space-between;align-items:center;font:700 22px/1 'Montserrat',sans-serif;
+    letter-spacing:.12em;text-transform:uppercase;color:#B3B3B3}
+  .progress{display:flex;gap:8px}
+  .progress i{display:block;width:92px;height:8px;border-radius:2px;background:#2E2E2E}
+  .progress i.on{background:linear-gradient(90deg,#E1141B,#A50E14)}
+  .block-title{font:700 calc(60px*var(--tt))/1.0 'Oswald',sans-serif;text-transform:uppercase;margin-top:calc(22px*var(--k))}
+  .items{display:flex;flex-direction:column;margin-top:calc(26px*var(--k))}
+  .item{border-top:2px solid #2E2E2E;padding:calc(26px*var(--k)) 0 calc(22px*var(--k))}
+  .item-head{display:grid;grid-template-columns:118px 1fr auto;column-gap:20px;align-items:center}
+  .num{font:700 112px/0.82 'Oswald',sans-serif;color:#E1141B;align-self:start;padding-top:4px}
+  .title{font:600 calc(38px*var(--tt))/1.08 'Oswald',sans-serif;text-transform:uppercase}
+  .checks{display:flex;gap:20px;align-items:center}
+  .check{display:flex;align-items:center;gap:10px;font:700 28px/1 'Montserrat',sans-serif;letter-spacing:.06em}
+  .box{width:54px;height:54px;border:3px solid #FFFFFF;border-radius:4px;flex:none}
+  .check.yes span{color:#E1141B}
+  .text{font-weight:500;font-size:var(--body);line-height:var(--lh);margin-top:calc(16px*var(--k))}
+
+  /* ---------- Результат ---------- */
+  .page-title{font:700 calc(68px*var(--tt))/1 'Oswald',sans-serif;text-transform:uppercase}
+  .cards{display:flex;flex-direction:column;gap:calc(16px*var(--k));margin-top:calc(30px*var(--k))}
+  .card{background:#161616;border:2px solid #2E2E2E;border-radius:6px;padding:calc(22px*var(--k)) 28px}
+  .card.all{border-color:#A50E14}
+  .card-head{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center}
+  .card-head svg{width:44px;height:44px}
+  .card-head h3{font:600 calc(40px*var(--tt))/1.08 'Oswald',sans-serif;text-transform:uppercase}
+  .card p{font-weight:500;font-size:var(--body);line-height:var(--lh);margin-top:calc(10px*var(--k))}
+
+  /* ---------- Фінал ---------- */
+  .doc{background:#161616;border:2px solid #2E2E2E;border-radius:6px;padding:calc(32px*var(--k)) 32px}
+  .doc-head{display:flex;align-items:center;gap:22px}
+  .doc-head svg{width:72px;height:72px;flex:none}
+  .doc-head h2{font:700 calc(64px*var(--tt))/1 'Oswald',sans-serif;text-transform:uppercase}
+  .doc p{font-weight:500;font-size:var(--body);line-height:var(--lh);margin-top:calc(20px*var(--k))}
+  .next{margin-top:auto;padding-top:calc(40px*var(--k))}
+  .next .ribbon{margin-top:0}
+  .next h2{font:600 calc(44px*var(--tt))/1 'Oswald',sans-serif;text-transform:uppercase;color:#B3B3B3;margin-top:calc(22px*var(--k))}
+  .cta{font:700 calc(76px*var(--tt))/1.0 'Oswald',sans-serif;text-transform:uppercase;margin-top:calc(18px*var(--k))}
+  .cta-sub{font-weight:500;font-size:calc(var(--body) + 2px);line-height:var(--lh);margin-top:calc(24px*var(--k))}
+  .nick{display:inline-flex;align-self:flex-start;align-items:center;gap:18px;margin-top:calc(34px*var(--k));
+    border:3px solid #FFFFFF;border-radius:999px;padding:18px 36px 18px 26px;font:700 42px/1 'Montserrat',sans-serif}
+  .nick svg{width:50px;height:50px}
+</style>
+</head>
+<body>
+
+<!-- Іконки (SVG symbols) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-plate" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="33" cy="34" r="19" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="33" cy="34" r="11" stroke="#E1141B" stroke-width="3"/>
+      <path d="M7 10v9a3 3 0 0 0 6 0v-9M10 10v44" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M59 10c-5 5-5 15 0 19v25" stroke="#FFFFFF" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-scale" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="9" width="50" height="48" rx="6" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M19 30a13 13 0 0 1 26 0" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M32 30l7-9" stroke="#E1141B" stroke-width="3.5"/>
+      <circle cx="32" cy="30" r="2.6" fill="#E1141B"/>
+      <path d="M20 46h24" stroke="#FFFFFF" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-steps" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="20" cy="43" rx="8" ry="12" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="14" cy="26" r="2.4" fill="#FFFFFF"/><circle cx="20" cy="24.5" r="2.4" fill="#FFFFFF"/><circle cx="26" cy="26" r="2.4" fill="#FFFFFF"/>
+      <ellipse cx="44" cy="27" rx="8" ry="12" stroke="#E1141B" stroke-width="3"/>
+      <circle cx="38" cy="10" r="2.4" fill="#E1141B"/><circle cx="44" cy="8.5" r="2.4" fill="#E1141B"/><circle cx="50" cy="10" r="2.4" fill="#E1141B"/>
+    </symbol>
+    <symbol id="i-checked" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="5" width="54" height="54" rx="4" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M17 33l10 10 20-23" stroke="#E1141B" stroke-width="6"/>
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="10" width="40" height="48" rx="4" stroke="#FFFFFF" stroke-width="3"/>
+      <rect x="23" y="5" width="18" height="10" rx="2" stroke="#FFFFFF" stroke-width="3" fill="#161616"/>
+      <path d="M21 28h22M21 37h22" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M21 46h13" stroke="#E1141B" stroke-width="3.5"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 29L58 7 45 57 31 37z" stroke="#E1141B" stroke-width="4"/>
+      <path d="M31 37L58 7" stroke="#E1141B" stroke-width="4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== 1. ОБКЛАДИНКА ===================== -->
+<section id="s1" class="haze-br">
+  <div class="bg12">12</div>
+  <div class="content">
+    <h1 class="display">Чому вага<br><span class="red">стоїть</span></h1>
+    <p class="sub"><span class="red">12</span> перевірок, які проходиш за&nbsp;10&nbsp;хвилин</p>
+    <div class="ribbon"></div>
+    <p class="lead">Перш ніж урізати вечерю чи додавати ще одне кардіо, перевір, куди дівається твій дефіцит. Здебільшого він нікуди не зник. Він витікає в одному з трьох місць:</p>
+    <div class="places">
+      <div class="place"><svg><use href="#i-plate"/></svg><span>у тарілці</span></div>
+      <div class="place"><svg><use href="#i-scale"/></svg><span>на вагах</span></div>
+      <div class="place"><svg><use href="#i-steps"/></svg><span>поза тарілкою</span></div>
+    </div>
+    <div class="how">
+      <svg><use href="#i-checked"/></svg>
+      <p><b>Як проходити:</b> біля кожного пункту чесно постав «так» або «ні». Наприкінці побачиш, у якому блоці твоя причина.</p>
+    </div>
+    <div class="sign">— <span class="script">Богдан Коноплянік</span><span>, тренер і кінезіотерапевт</span></div>
+  </div>
+  <div class="footer"><span>@konoplyanik2.0</span><span>1 / 7</span></div>
+</section>
+
+<!-- ===================== 2. БЛОК 1, ПУНКТИ 1–3 ===================== -->
+<section id="s2" class="haze-tr">
+  <div class="content">
+    <div class="meta"><span>Блок 1 / 3 · пункти 1–3</span><span class="progress"><i class="on"></i><i></i><i></i></span></div>
+    <h2 class="block-title"><span class="red">Тарілка:</span> скільки ти їси насправді</h2>
+    <div class="items">
+      <div class="item">
+        <div class="item-head">
+          <div class="num">1</div>
+          <div class="title">Олію ти наливаєш «на&nbsp;око» і не записуєш.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">Столова ложка олії — 13–14&nbsp;г жиру і близько 120&nbsp;ккал. Три сковороди за день дають 360&nbsp;ккал, яких немає в жодному звіті. <b>Як перевірити: тиждень наливай олію столовою ложкою або змащуй сковороду силіконовим пензлем.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">2</div>
+          <div class="title">Ти п'єш калорії.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">Раф 350&nbsp;мл — близько 300&nbsp;ккал, лате 400&nbsp;мл із сиропом — 250, склянка апельсинового соку — 110, келих вина — 120–130. Рідина майже не насичує, тому ці калорії йдуть поверх звичайної їжі. <b>Почни з сиропу: мінус 60–70&nbsp;ккал із кожної чашки.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">3</div>
+          <div class="title">Ти перекушуєш на ходу і пробуєш.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">Жменя горіхів, поки закипає чайник. Шматочок сиру, поки ріжеш салат. Ложка соусу «перевірити сіль». За день набирається 150–300&nbsp;ккал, і жодна з них не відчувається як їжа. <b>Правило: все, що з'їла стоячи, теж записуєш.</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>@konoplyanik2.0</span><span>2 / 7</span></div>
+</section>
+
+<!-- ===================== 3. БЛОК 1, ПУНКТИ 4–6 ===================== -->
+<section id="s3" class="haze-bl">
+  <div class="content">
+    <div class="meta"><span>Блок 1 / 3 · пункти 4–6</span><span class="progress"><i class="on"></i><i></i><i></i></span></div>
+    <h2 class="block-title"><span class="red">Тарілка</span></h2>
+    <div class="items">
+      <div class="item">
+        <div class="item-head">
+          <div class="num">4</div>
+          <div class="title">Твої вихідні не схожі на будні.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">П'ять буднів по −400&nbsp;ккал — це −2000 за тиждень. Субота з піцою і неділя в гостях по +1000 — і тиждень закінчується в нулі. <b>Заплануй на вихідні одну вільну їжу замість двох вільних днів.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">5</div>
+          <div class="title">У половині твоїх прийомів їжі майже немає білка.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">Вівсянка на воді, гречка з овочами, салат на вечерю — за день це може бути менше 40&nbsp;г білка. Без нього голод повертається через 2&nbsp;години, а на дефіциті тіло віддає м'язи разом із жиром. <b>Орієнтир — 25–30&nbsp;г білка в кожному основному прийомі: 2&nbsp;яйця і 100&nbsp;г сиру 5% на сніданок, 150&nbsp;г курячого філе в обід.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">6</div>
+          <div class="title">Ти їси занадто мало.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">1000–1200&nbsp;ккал на буднях здаються дисципліною. Але такий голод довго не тримається ні в кого: десь на третій-четвертий день він забирає своє з надлишком, найчастіше ввечері або у вихідні. <b>Робочий дефіцит — 300–500&nbsp;ккал від твоєї норми, а не половина тарілки.</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>@konoplyanik2.0</span><span>3 / 7</span></div>
+</section>
+
+<!-- ===================== 4. БЛОК 2, ПУНКТИ 7–9 ===================== -->
+<section id="s4" class="haze-tr">
+  <div class="content">
+    <div class="meta"><span>Блок 2 / 3 · пункти 7–9</span><span class="progress"><i class="on"></i><i class="on"></i><i></i></span></div>
+    <h2 class="block-title"><span class="red">Ваги:</span> вага йде, але її не видно</h2>
+    <div class="items">
+      <div class="item">
+        <div class="item-head">
+          <div class="num">7</div>
+          <div class="title">Ти порівнюєш окремі дні.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">Солона вечеря чи суші — плюс 0,5–1&nbsp;кг води наступного ранку. Порівняла таку суботу з минулим вівторком — і здається, що все стоїть. <b>Зважуйся щоранку після туалету, до їжі, рахуй середнє за 7&nbsp;днів і порівнюй середні між собою.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">8</div>
+          <div class="title">Ти зважуєшся в тиждень перед менструацією.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">За кілька днів до циклу тіло затримує воду, і вага буває вищою на 0,5–2&nbsp;кг. Жир за цей час не з'являється. <b>Порівнюй цей тиждень із таким самим тижнем минулого місяця.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">9</div>
+          <div class="title">Ти нещодавно почала силові або змінила програму.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">Після нового навантаження м'язи запасають більше глікогену, а кожен грам глікогену тримає близько 3&nbsp;г води. Перші 2–4 тижні ваги можуть стояти, коли талія вже меншає. <b>Раз на тиждень вранці міряй талію стрічкою на рівні пупка.</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>@konoplyanik2.0</span><span>4 / 7</span></div>
+</section>
+
+<!-- ===================== 5. БЛОК 3, ПУНКТИ 10–12 ===================== -->
+<section id="s5" class="haze-bl">
+  <div class="content">
+    <div class="meta"><span>Блок 3 / 3 · пункти 10–12</span><span class="progress"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    <h2 class="block-title"><span class="red">Поза тарілкою</span></h2>
+    <div class="items">
+      <div class="item">
+        <div class="item-head">
+          <div class="num">10</div>
+          <div class="title">Ти стала менше ходити.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">На дефіциті тіло економить на рухах, яких ти не помічаєш: частіше сідаєш, менше ходиш, обираєш ліфт. Було 8000 кроків, стало 4000 — мінус 160–200&nbsp;ккал на день, майже половина дефіциту. <b>Відкрий у телефоні середнє за місяць до старту і порівняй із теперішнім.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">11</div>
+          <div class="title">Ти «відпрацьовуєш» їжу кардіо і віриш браслету.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">Пульс браслет міряє пристойно, а калорії — ні: у перевірці 7 популярних моделей (Стенфорд, 2017) похибка витрати була від 27 до 93%. Браслет пише «спалено 500», ти з'їдаєш за це перекус, а реально могла витратити 300. <b>Тренування вважай бонусом до дефіциту, а не дозволом на десерт.</b></p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <div class="num">12</div>
+          <div class="title">Ти спиш менше 6&nbsp;годин або ночі рвані.</div>
+          <div class="checks"><div class="check yes"><i class="box"></i><span>ТАК</span></div><div class="check"><i class="box"></i><span>НІ</span></div></div>
+        </div>
+        <p class="text">У дослідженні 2010 року ті самі люди худнули на однаковому дефіциті двічі: з 8,5 години сну і з 5,5. Після коротких ночей жиру в мінусі на вагах було на 55% менше, а голод — сильнішим щодня. Після ночі з тривогами сон не завжди в твоїх руках. <b>Тоді на наступний день — вечеря з білком і 20&nbsp;хвилин денного відпочинку, якщо є змога.</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>@konoplyanik2.0</span><span>5 / 7</span></div>
+</section>
+
+<!-- ===================== 6. РЕЗУЛЬТАТ ===================== -->
+<section id="s6" class="haze-tr">
+  <div class="content">
+    <h2 class="page-title">Що показав твій <span class="red">результат</span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">1–4</span></h3></div>
+        <p>Дефіцит є на папері, але не в тарілці. Їсти менше не потрібно — спершу побач, що ти вже їси.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">5–6</span></h3></div>
+        <p>Їжі замало, і тіло відповідає голодом і зривами. Тут крок — додати білок і 200–300&nbsp;ккал, а не урізати.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">7–9</span></h3></div>
+        <p>Вага, найімовірніше, не стоїть. Її ховає вода. Два тижні нічого не змінюй у плані, рахуй середню вагу за тиждень і міряй талію.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у пунктах <span class="red">10–12</span></h3></div>
+        <p>Тарілка в порядку, дефіцит губиться в рухах і сні. Тут допомагає не нова дієта, а кроки, тренування без «відпрацювання» і режим, підлаштований під твої ночі.</p>
+      </div>
+      <div class="card all">
+        <div class="card-head"><svg><use href="#i-checked"/></svg><h3>«Так» у <span class="red">6&nbsp;і&nbsp;більше</span> пунктах або в усіх трьох блоках</h3></div>
+        <p>Твій план тримається на силі волі, а не на системі. Так довго не протримається ніхто, і справа не в характері.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>@konoplyanik2.0</span><span>6 / 7</span></div>
+</section>
+
+<!-- ===================== 7. КОЛИ ДО ЛІКАРЯ + ЩО ДАЛІ ===================== -->
+<section id="s7" class="haze-br">
+  <div class="content">
+    <div class="doc">
+      <div class="doc-head"><svg><use href="#i-clipboard"/></svg><h2>Коли до лікаря</h2></div>
+      <p>Якщо всі 12 пунктів чесно «ні», а середня вага стоїть більше 6&nbsp;тижнів, або з'явилися постійна втома, мерзлякуватість, випадіння волосся, набряки, чи ти почала приймати нові ліки, — покажи це терапевту. Він вирішить, чи потрібен аналіз на ТТГ (гормон щитоподібної залози) та інші обстеження.</p>
+    </div>
+    <div class="next">
+      <div class="ribbon"></div>
+      <h2>Що далі</h2>
+      <p class="cta">Напиши мені в Direct номери пунктів, де поставила <span class="red">«так»</span>.</p>
+      <p class="cta-sub">Я подивлюся особисто і скажу, який пункт змінити першим.</p>
+    </div>
+    <div class="nick"><svg><use href="#i-send"/></svg><span>@konoplyanik2.0</span></div>
+  </div>
+  <div class="footer"><span></span><span>7 / 7</span></div>
+</section>
+
+<script>
+/* Автопідгонка: якщо текст не влазить у сторінку, спершу стискаються відступи,
+   потім міжрядковий інтервал і розмір заголовків. Основний текст не менше 30px. */
+(async () => {
+  try { await document.fonts.ready; } catch (e) {}
+  const over = c => c.scrollHeight > c.clientHeight + 1;
+  for (const s of document.querySelectorAll('section')) {
+    const c = s.querySelector('.content');
+    let k = 1, lh = 1.3, tt = 1;
+    let body = parseFloat(getComputedStyle(s).getPropertyValue('--body')) || 30;
+    const apply = () => {
+      s.style.setProperty('--k', k);
+      s.style.setProperty('--lh', lh);
+      s.style.setProperty('--tt', tt);
+      s.style.setProperty('--body', body + 'px');
+    };
+    let guard = 0;
+    while (over(c) && guard++ < 80) {
+      if (k > 0.5) k = +(k - 0.05).toFixed(2);
+      else if (body > 30) body -= 1;
+      else if (lh > 1.2) lh = +(lh - 0.02).toFixed(2);
+      else if (tt > 0.82) tt = +(tt - 0.03).toFixed(2);
+      else break;
+      apply();
+    }
+    const bad = over(c);
+    s.dataset.fit = bad ? 'overflow' : 'ok';
+    s.dataset.fitParams = `k=${k} lh=${lh} tt=${tt} body=${body}`;
+    if (bad) console.warn(`#${s.id}: текст не влазить на ${c.scrollHeight - c.clientHeight}px`);
+    else console.log(`#${s.id}: ok (${s.dataset.fitParams})`);
+  }
+  document.body.dataset.fit = 'done';
+})();
+</script>
+</body>
+</html>
