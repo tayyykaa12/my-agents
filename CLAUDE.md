@@ -30,6 +30,7 @@ klienty/fitnes-trener-bogdan/primery/gaydy-telegram-referensy/  референс
 klienty/fitnes-trener-bogdan/threads-rehub/  второй Threads Богдана @bogdan.rehub (кинезиотерапия): brif-rehub.md, teksty/
 klienty/mpk-invest/video/  реальные видео площадки mpk-invest: README.md (описание, журнал), kadry/
 klienty/mpk-invest/foto-zyma/  зимние фото площадки mpk-invest: README.md (описание, журнал)
+klienty/tayyykaa/  новый клиент (16.12.2026): тренер EMS, студия Cult, Чернигов; brif.md, teksty/. Тексты пишет `kopirayter` с явной пометкой «не Богдан»
 ```
 
 ## Правила
