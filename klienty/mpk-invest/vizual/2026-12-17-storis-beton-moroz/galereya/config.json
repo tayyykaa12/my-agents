@@ -1,0 +1,40 @@
+{
+ "title": "МПК сторис 17.12",
+ "h1": "МПК Інвест · сторис 17 грудня «Бетон у мороз»",
+ "lead": "5 сторис, MP4 1080×1920, 58 с. На сторис 2 додайте стикер «Опитування»: «Сніг розтане в барабані. Це проблема?» — «Так, проблема» / «Ні, розмішається».",
+ "theme": "mpk",
+ "sections": [
+  {
+   "when": "Чт 17.12 · 19:00–20:30",
+   "title": "Сторис «Бетон у мороз»",
+   "zip": "mpk-storis-17-12-beton-u-moroz",
+   "items": [
+    {
+     "src": "/home/user/my-agents/klienty/mpk-invest/vizual/2026-12-17-storis-beton-moroz/17-12_1.mp4",
+     "label": "Сторис 1",
+     "note": "Хук: помилка зимового замісу"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/mpk-invest/vizual/2026-12-17-storis-beton-moroz/17-12_2.mp4",
+     "label": "Сторис 2",
+     "note": "Ситуація + опрос (стикер ставиться в Instagram)"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/mpk-invest/vizual/2026-12-17-storis-beton-moroz/17-12_3.mp4",
+     "label": "Сторис 3",
+     "note": "Відповідь: вода поза рецептом"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/mpk-invest/vizual/2026-12-17-storis-beton-moroz/17-12_4.mp4",
+     "label": "Сторис 4",
+     "note": "3 перевірки щебеню"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/mpk-invest/vizual/2026-12-17-storis-beton-moroz/17-12_5.mp4",
+     "label": "Сторис 5",
+     "note": "Призыв: перешліть"
+    }
+   ]
+  }
+ ]
+}
