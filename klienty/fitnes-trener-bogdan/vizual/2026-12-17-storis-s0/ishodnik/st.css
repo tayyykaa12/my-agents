@@ -1,0 +1,17 @@
+*{margin:0;padding:0;box-sizing:border-box}body{background:#333}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0A0A0A;margin-bottom:20px;font-family:Montserrat;color:#fff}
+.haze{position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,rgba(92,10,13,.9) 0,rgba(92,10,13,0) 58%)}
+.haze2{position:absolute;inset:0;background:radial-gradient(circle at 0% 100%,rgba(92,10,13,.55) 0,rgba(92,10,13,0) 50%)}
+.box{position:absolute;left:80px;right:80px}
+.over{font:500 32px/1.38 Montserrat;color:#B3B3B3;margin-bottom:26px}
+.h{font:700 104px/1.02 Oswald;text-transform:uppercase;margin-bottom:40px}
+.h.m{font-size:88px}.r{color:#E1141B}
+.t{font:500 36px/1.45 Montserrat;color:#EDEDED}.t p+p{margin-top:18px}
+.t b{font-weight:600;color:#fff}
+.bar{width:90px;height:8px;background:#E1141B;margin-bottom:34px}
+.sig{position:absolute;right:80px;font:400 72px 'Marck Script';color:#E1141B}
+.nick{position:absolute;left:80px;bottom:330px;font:500 28px Montserrat;color:#7a7a7a;letter-spacing:.04em}
+.slot{position:absolute;left:170px;right:170px;border:3px dashed rgba(255,255,255,.18);border-radius:28px;display:flex;align-items:center;justify-content:center;font:500 26px Montserrat;color:rgba(255,255,255,.3)}
+.photo{position:absolute;left:0;right:0;top:0;overflow:hidden}
+.photo img{position:absolute}
+.fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.15) 0,rgba(10,10,10,0) 30%,rgba(10,10,10,.75) 70%,#0A0A0A 100%)}

@@ -1,0 +1,174 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0A0A0A;font-family:Oswald,sans-serif;color:#fff}
+.hz{position:absolute;inset:0}
+#red{background:radial-gradient(ellipse at 50% 40%,#E1141B 0,#E1141B 40%,#A50E14 80%,#5C0A0D 120%)}
+#hzc{background:radial-gradient(circle at 100% 0%,rgba(92,10,13,.95) 0,rgba(92,10,13,0) 55%)}
+#stage{position:absolute;inset:0}
+.ln{position:absolute;left:60px;width:960px;text-align:center;font-weight:700;line-height:1.05;text-transform:uppercase;opacity:0;will-change:transform,filter,opacity}
+.tl{position:absolute;left:90px;width:900px;text-transform:uppercase;opacity:0;line-height:1.08;will-change:transform,filter,opacity}
+.r{color:#E1141B}.k{color:#0A0A0A}
+.sm{position:absolute;font:500 32px Montserrat,sans-serif;color:#fff;opacity:0}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#pin{position:absolute;left:90px;top:300px;font:600 46px Oswald;color:#B3B3B3;text-transform:uppercase;opacity:0}
+#pin b{color:#fff;font-weight:600}
+#cnt{position:absolute;right:90px;top:300px;font:600 46px Oswald;color:#B3B3B3;opacity:0}
+#cnt b{color:#E1141B}
+#big1{position:absolute;left:0;width:1080px;top:560px;text-align:center;font:700 520px/1 Oswald;color:#E1141B;opacity:0}
+.f{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="v"><div class="hz" id="hzc"></div><div class="hz" id="red"></div>
+<div id="stage">
+<div class="ln" id="h1" style="top:470px;font-size:82px;white-space:nowrap">3 ВПРАВИ, ЯКІ <span class="k">РЕАЛЬНО</span></div>
+<div class="ln" id="h2" style="top:575px;font-size:90px">КАЧАЮТЬ ЗАДНЮ</div>
+<div class="ln" id="h3" style="top:680px;font-size:90px">ПОВЕРХНЮ СТЕГНА</div>
+<div class="ln" id="d1" style="top:520px;font-size:96px"><span id="w1">РЮКЗАК,</span> <span id="w2">СТІЛЕЦЬ,</span><br><span id="w3">ШКАРПЕТКИ</span></div>
+<div id="pin">ЗАДНЯ ПОВЕРХНЯ СТЕГНА · <b>ВДОМА</b></div>
+<div id="cnt"><b id="cn">1</b>/3</div>
+<svg id="g" width="1080" height="1920" class="f"></svg>
+<div id="big1">1</div>
+<div id="tx"></div>
+<div class="ln" id="z1" style="top:470px;font-size:60px;font-weight:600">2–3 РАЗИ НА ТИЖДЕНЬ</div>
+<div class="ln" id="z2" style="top:560px;font-size:88px"><span class="k">ЗБЕРЕЖИ</span> — І ЗРОБИ<br>СЬОГОДНІ НА КУХНІ</div>
+<div class="sm" id="nick" style="left:0;width:1080px;text-align:center;top:1300px">@konoplyanik2.0</div>
+</div></div>
+<script>
+window.END=20.8;
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const back=p=>{const c=1.70158*0.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const ease=p=>1-Math.pow(1-p,3), io=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const lerp=(a,b,k)=>a+(b-a)*k, D2R=Math.PI/180;
+function word(el,t,t0,t1){let p=cl((t-t0)/0.2),q=t1==null?0:cl((t-t1)/0.15);
+  el.style.opacity=t<t0?0:p*(1-q);el.style.filter=`blur(${20*(1-p)+14*q}px)`;el.style.transform=`scale(${(0.9+0.1*p)*(1+0.05*q)})`;}
+function el(tag,a,par){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(par||$('g')).appendChild(e);return e}
+// пиктограммы
+function backpack(par){const g=el('g',{},par);el('rect',{x:-45,y:-50,width:90,height:110,rx:22},g);el('path',{d:'M-22 -50 v-14 a22 22 0 0 1 44 0 v14'},g);el('rect',{x:-28,y:10,width:56,height:34,rx:8},g);return g}
+function chair(par){const g=el('g',{},par);el('path',{d:'M-40 -90 v90 h80 M-40 0 v60 M40 0 v60'},g);return g}
+function socks(par){const g=el('g',{},par);el('path',{d:'M-50 -60 v50 q0 30 30 30 h22 q12 0 12 -14 q0 -14 -14 -14 h-10 v-52 z'},g);el('path',{d:'M8 -60 v50 q0 30 30 30 h22 q12 0 12 -14 q0 -14 -14 -14 h-10 v-52 z'},g);return g}
+const icons=[backpack(),chair(),socks()];icons.forEach(i=>i.setAttribute('opacity',0));
+// фигура
+const FIG=el('g',{transform:'translate(119,220) scale(0.78)'});
+const LEG2=el('path',{stroke:'#B3B3B3'},FIG);
+const HS2=el('path',{stroke:'#2E2E2E','stroke-width':10},FIG);
+const BODY=el('path',{},FIG);const ARM=el('path',{},FIG);const ARM2=el('path',{},FIG);
+const HEAD=el('circle',{r:34},FIG);
+const HS=el('path',{stroke:'#E1141B','stroke-width':10},FIG);
+const BP=backpack(FIG);const BPin=el('g',{opacity:.5,'stroke-width':4},BP);el('path',{d:'M-30 -30 v40 M-18 -30 v40 M-6 -30 v40 M10 -36 v50 M26 -36 v50'},BPin);
+const CH=el('g',{},FIG);el('path',{d:'M0 -370 v200 h130 M0 -170 v170 M130 -170 v170'},CH);
+const SOCKS=el('g',{},FIG);
+const FLOOR=el('path',{stroke:'#2E2E2E','stroke-width':5},FIG);
+const LAM=el('g',{stroke:'#2E2E2E','stroke-width':4},FIG);for(let i=0;i<14;i++)el('path',{d:`M${150+i*60} 1000 l-24 26`},LAM);
+const RUG=el('g',{},FIG);el('rect',{x:760,y:880,width:200,height:90,rx:10,stroke:'#B3B3B3'},RUG);el('path',{d:'M740 990 L980 860',stroke:'#E1141B','stroke-width':10},RUG);
+const ARR=el('g',{stroke:'#E1141B','stroke-width':9},FIG);
+const ARR1=el('path',{},ARR),ARR2=el('path',{},ARR);
+const BAR=el('g',{},FIG);const BARo=el('rect',{x:0,y:0,width:240,height:26,rx:6,stroke:'#B3B3B3','stroke-width':4},BAR);const BARf=el('rect',{x:0,y:0,width:0,height:26,rx:6,fill:'#E1141B',stroke:'none'},BAR);
+const BARt=el('text',{x:250,y:24,'font-family':'Oswald','font-weight':700,'font-size':40,fill:'#E1141B',stroke:'none'},BAR);BARt.textContent='80%';
+const DOTS=[0,1,2].map(i=>el('circle',{cx:0,cy:0,r:14,fill:'#2E2E2E',stroke:'none'},FIG));
+const P=(x,y)=>`${x.toFixed(1)} ${y.toFixed(1)}`;
+const FY=980, TH=190, SHN=180, TOR=230, ARML=190;
+function ik(H,F,a,b,up){const dx=F[0]-H[0],dy=F[1]-H[1],d=Math.min(Math.hypot(dx,dy),a+b-1);const ang=Math.atan2(dy,dx);const c=Math.acos(cl((a*a+d*d-b*b)/(2*a*d),-1,1));const s=up?-1:1;return [H[0]+a*Math.cos(ang+s*c),H[1]+a*Math.sin(ang+s*c)]}
+// стоя: h — степень наклона 0..1, mode 1/2
+function stand(h,mode,pulse){
+  const F=[600,FY];const kb=lerp(8,14,h)*D2R;const K=[F[0]+Math.sin(kb)*SHN,F[1]-Math.cos(kb)*SHN];
+  const tT=lerp(4,30,h)*D2R;const H=[K[0]-Math.sin(tT)*TH,K[1]-Math.cos(tT)*TH];
+  const tr=lerp(2,72,h)*D2R;const S=[H[0]+Math.sin(tr)*TOR,H[1]-Math.cos(tr)*TOR];
+  const hd=[S[0]+Math.sin(tr)*50,S[1]-Math.cos(tr)*50];
+  BODY.setAttribute('d',`M${P(...F)} L${P(...K)} L${P(...H)} L${P(...S)} M${P(F[0],F[1])} l60 0`);
+  HEAD.setAttribute('cx',hd[0]);HEAD.setAttribute('cy',hd[1]);
+  const hand=[S[0]+6,S[1]+ARML];
+  ARM.setAttribute('d',`M${P(...S)} L${P(...hand)}`);
+  BP.setAttribute('transform',`translate(${hand[0]},${hand[1]+40}) scale(.8)`);
+  const off=-14, w=10+(pulse||0)*6;
+  HS.setAttribute('d',`M${P(H[0]+off,H[1]+8)} L${P(K[0]+off,K[1]-6)}`);HS.setAttribute('stroke-width',w);
+  if(mode==2){const R=[F[0]-120,FY];const RK=ik(H,R,TH,SHN,false);LEG2.setAttribute('d',`M${P(...H)} L${P(...RK)} L${P(...R)}`);
+    HS2.setAttribute('d',`M${P(H[0]+off,H[1]+8)} L${P(RK[0]+off,RK[1]-6)}`);
+    const C=[F[0]+150,FY];CH.setAttribute('transform',`translate(${C[0]},${C[1]})`);CH.setAttribute('opacity',1);
+    ARM2.setAttribute('d',`M${P(...S)} L${P(C[0],C[1]-370)}`);ARM2.setAttribute('opacity',1);LEG2.setAttribute('opacity',1);HS2.setAttribute('opacity',1);
+  } else {CH.setAttribute('opacity',0);ARM2.setAttribute('opacity',0);LEG2.setAttribute('opacity',0);HS2.setAttribute('opacity',0)}
+  ARM.setAttribute('opacity',1);BP.setAttribute('opacity',1);SOCKS.setAttribute('opacity',0);LAM.setAttribute('opacity',0);
+  return {H,K,F};
+}
+function lie(b,s,pulse){ // b — высота моста 0..1, s — вынос пяток 0..1
+  const Sh=[260,FY-30];const H=[Sh[0]+TOR*0.95,FY-30-b*130];const Pp=[H[0]+lerp(170,330,s),FY-12];
+  const K=ik(H,Pp,TH,SHN,true);
+  BODY.setAttribute('d',`M${P(...Sh)} L${P(...H)} L${P(...K)} L${P(...Pp)}`);
+  HEAD.setAttribute('cx',Sh[0]-55);HEAD.setAttribute('cy',FY-40);
+  ARM.setAttribute('d',`M${P(...Sh)} L${P(Sh[0]+170,FY-6)}`);
+  HS.setAttribute('d',`M${P(H[0]+4,H[1]+14)} L${P(K[0]+4,K[1]+14)}`);HS.setAttribute('stroke-width',10+(pulse||0)*6);
+  SOCKS.innerHTML='';const so=el('path',{d:`M${P(Pp[0]-10,Pp[1]-30)} l0 20 q0 18 18 18 h40`,stroke:'#fff','stroke-width':12},SOCKS);
+  SOCKS.setAttribute('opacity',1);LAM.setAttribute('opacity',1);
+  BP.setAttribute('opacity',0);CH.setAttribute('opacity',0);ARM2.setAttribute('opacity',0);LEG2.setAttribute('opacity',0);HS2.setAttribute('opacity',0);ARM.setAttribute('opacity',1);
+  return {H,K,P:Pp};
+}
+// текстовые блоки
+const T=[
+ [3.3,4.8,'<div style="font-weight:700;font-size:72px"><span class="r">1</span> · РУМУНСЬКА ТЯГА</div><div style="font-weight:600;font-size:60px;margin-top:12px">РЮКЗАК 5–8 КГ</div>'],
+ [4.8,6.8,'<div style="font-weight:600;font-size:60px">ТАЗ НАЗАД, РЮКЗАК ЇДЕ<br>ВЗДОВЖ НІГ. ВНИЗ — <span class="r">3 С</span></div>'],
+ [6.8,8.3,'<div style="font-weight:700;font-size:72px"><span class="r">ТЯГНЕТЬСЯ</span> ПІД ВАГОЮ</div><div style="font-weight:700;font-size:80px;color:#E1141B;margin-top:10px">3 × 12</div>'],
+ [8.3,9.8,'<div style="font-weight:700;font-size:72px"><span class="r">2</span> · ТЯГА «ПІДНІЖКА»</div><div style="font-weight:600;font-size:60px;margin-top:12px">РУКА НА СТІЛЬЦІ</div>'],
+ [9.8,11.8,'<div style="font-weight:600;font-size:60px">ЗАДНЯ НОГА НА НОСКУ.<br><span class="r">80%</span> ВАГИ — НА ПЕРЕДНІЙ</div>'],
+ [11.8,13.8,'<div style="font-weight:700;font-size:72px">РЮКЗАК ТЯГНЕ <span class="r">ОДНА</span> НОГА</div><div style="font-weight:700;font-size:80px;color:#E1141B;margin-top:10px">3 × 10 НА НОГУ</div>'],
+ [13.8,15.3,'<div style="font-weight:700;font-size:72px"><span class="r">3</span> · КОВЗАННЯ П\'ЯТАМИ</div><div style="font-weight:600;font-size:60px;margin-top:12px">ЛАМІНАТ, НЕ КИЛИМ</div>'],
+ [15.3,17.3,'<div style="font-weight:600;font-size:60px">ТАЗ УГОРІ. П\'ЯТИ ВИЇЖДЖАЮТЬ<br>ЗА <span class="r">3 С</span> — І НАЗАД</div>'],
+ [17.3,18.8,'<div style="font-weight:700;font-size:72px"><span class="r">ДВІ</span> РОБОТИ ОДРАЗУ</div><div style="font-weight:700;font-size:80px;color:#E1141B;margin-top:10px">3 × 8</div>'],
+].map(([a,b,h])=>{const d=document.createElement('div');d.className='tl';d.style.top='1090px';d.innerHTML=h;$('tx').appendChild(d);return {a,b,d}});
+function dots(t,t0,show){DOTS.forEach((d,i)=>{d.setAttribute('cx',880+i*44);d.setAttribute('cy',560);d.setAttribute('opacity',show?1:0);d.setAttribute('fill',t>=t0+i*0.5?'#E1141B':'#2E2E2E')})}
+function setT(t){
+  const redOp=t<2?1:t<2.1?1-(t-2)/0.1:t>=18.8?cl((t-18.8)/0.15):0;$('red').style.opacity=redOp;$('hzc').style.opacity=t>=2&&t<18.8?1:0;
+  const sh=t>=2&&t<2.2?6*Math.sin(t*120):0;$('stage').style.transform=`translate(${sh}px,${sh*0.6}px)`;
+  word($('h1'),t,0,2.0);word($('h2'),t,0.5,2.0);word($('h3'),t,1.0,2.0);
+  // дроп
+  word($('d1'),t,2.0,3.0);['w1','w2','w3'].forEach((w,i)=>{$(w).style.color=(t>=2+i*0.2&&t<2.2+i*0.2)?'#E1141B':'#fff'});
+  icons.forEach((ic,i)=>{const t0=2+i*0.2;let on=(t>=t0&&t<3)||t>=18.9;let x=290+i*250,y=920;if(t>=18.9){y=1020;}
+    if(!on){ic.setAttribute('opacity',0);return}const p=t<3?cl((t-t0)/0.35):cl((t-18.9-i*0.1)/0.35);
+    ic.setAttribute('opacity',t<3?1-cl((t-2.85)/0.15):(t>=18.9+i*0.1?1:0));ic.setAttribute('transform',`translate(${x},${y-(1-back(p))*800}) scale(1.6)`)});
+  const pin=t>=2&&t<18.8;$('pin').style.opacity=pin?cl((t-2)/0.25)*(1-cl((t-18.65)/0.15)):0;$('pin').style.transform=`translateY(${-(1-ease(cl((t-2)/0.3)))*120}px)`;
+  $('cnt').style.opacity=t>=3&&t<18.8?1-cl((t-18.65)/0.15):0;$('cn').textContent=t<8.3?1:t<13.8?2:3;
+  // перебивка
+  const b1=$('big1');if(t>=3&&t<3.3){const p=cl((t-3)/0.12),q=cl((t-3.18)/0.12);b1.style.opacity=1-q;b1.style.transform=`scale(${1.4-0.4*ease(p)})`;b1.style.filter=`blur(${q*20}px)`}else b1.style.opacity=0;
+  // тексты
+  T.forEach(o=>word(o.d,t,o.a,o.b));
+  // фигура
+  const figOn=t>=3.3&&t<18.8;FIG.setAttribute('opacity',figOn?cl((t-3.3)/0.2)*(1-cl((t-18.65)/0.15)):0);
+  FLOOR.setAttribute('d',`M110 ${FY} H970`);RUG.setAttribute('opacity',0);ARR.setAttribute('opacity',0);BAR.setAttribute('opacity',0);
+  if(t<8.3){let h=0,pu=0;
+    if(t>=4.8&&t<6.3)h=io((t-4.8)/1.5);else if(t>=6.3&&t<6.8)h=1-io((t-6.3)/0.5);else if(t>=6.8)h=io(cl((t-6.8)/0.3));
+    if(t>=6.8){const k=[6.8,7.3,7.8].some(x=>t>=x&&t<x+0.25);pu=k?1:0}
+    stand(h,1,pu);dots(t,4.8,t>=4.8&&t<6.8);
+    if(t>=3.3&&t<3.7){BP.setAttribute('transform',BP.getAttribute('transform')+` translate(0,${-(1-ease(cl((t-3.3)/0.4)))*600})`)}
+  } else if(t<13.8){let h=0;if(t>=11.8&&t<13.3)h=io((t-11.8)/1.5);else if(t>=13.3)h=1-io((t-13.3)/0.5);
+    stand(h,2,0);dots(t,11.8,t>=11.8&&t<13.3);
+    if(t<8.8){CH.setAttribute('transform',`translate(${750+(1-ease(cl((t-8.3)/0.5)))*400},${FY})`)}
+    if(t>=9.8&&t<11.8){BAR.setAttribute('opacity',1);BAR.setAttribute('transform','translate(700,330)');BARf.setAttribute('width',240*0.8*ease(cl((t-10)/0.6)))}
+    HS2.setAttribute('stroke',t>=11.8?'#2E2E2E':'#2E2E2E');
+  } else {let b=0,s=0,pu=0;
+    b=t<15.3?0:io(cl((t-15.3)/0.3));
+    if(t>=15.5&&t<17.0)s=io((t-15.5)/1.5);else if(t>=17.0&&t<17.3)s=1-io((t-17.0)/0.3);
+    if(t>=17.3){b=1;s=0}
+    const r=lie(b,s,0);dots(t,15.5,t>=15.5&&t<17.0);
+    if(t<14.3){SOCKS.setAttribute('transform',`translate(0,${-(1-back(cl((t-13.9)/0.35)))*700})`)}else SOCKS.removeAttribute('transform');
+    RUG.setAttribute('opacity',t>=14.2&&t<15.1?1:0);
+    if(t>=17.3){ARR.setAttribute('opacity',1);const k=Math.floor((t-17.3)/0.5)%2;
+      ARR1.setAttribute('d',`M${P(r.H[0],r.H[1]-30)} l0 -70 m-22 22 l22 -22 l22 22`);ARR1.setAttribute('opacity',k==0?1:0.25);
+      ARR2.setAttribute('d',`M${P(r.P[0]+50,FY-60)} l-90 0 m22 -22 l-22 22 l22 22`);ARR2.setAttribute('opacity',k==1?1:0.25);}
+  }
+  // финал
+  word($('z1'),t,18.8,null);word($('z2'),t,19.0,null);$('nick').style.opacity=t>=19.2?cl((t-19.2)/0.2):0;
+}
+setT(0);
+</script>
+<style>.rib{position:absolute;left:70px;transform:rotate(-3deg);transform-origin:left center;z-index:5}
+.rib span{display:inline-block;background:linear-gradient(90deg,#E1141B,#A50E14);color:#fff;font:700 76px/1 Oswald,sans-serif;text-transform:uppercase;padding:14px 26px 18px}</style>
+<div class="rib" style="top:330px"><span>ЗАДНЯ ПОВЕРХНЯ СТЕГНА</span></div>
+<div class="rib" style="top:440px"><span>ВДОМА: РЮКЗАК, СТІЛЕЦЬ,</span></div>
+<div class="rib" style="top:550px"><span>ШКАРПЕТКИ</span></div>
+<script>setT(7.0);['tx','pin','cnt'].forEach(i=>document.getElementById(i).style.display='none');DOTS.forEach(d=>d.setAttribute('opacity',0));
+FIG.setAttribute('transform','translate(-60,150) scale(1.05)');
+const ex=el('g',{transform:'translate(850,1178) scale(.7)'});el('path',{d:'M0 -370 v200 h130 M0 -170 v170 M130 -170 v170'},ex);
+const so=socks();so.setAttribute('transform','translate(230,1150) scale(1.3)');
+const nk=document.createElement('div');nk.className='sm';nk.style.cssText='left:70px;top:1300px;opacity:1;color:#B3B3B3;font-size:30px';nk.textContent='@konoplyanik2.0';document.getElementById('stage').appendChild(nk);</script>
