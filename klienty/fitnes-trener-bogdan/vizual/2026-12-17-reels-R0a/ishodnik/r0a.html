@@ -21,7 +21,7 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 <svg id="g" width="1080" height="1920"></svg>
 <div class="ln" id="h1" style="top:480px;font-size:88px;white-space:nowrap">МОЛОЧНИЙ ШОКОЛАД —</div>
 <div class="ln" id="h2" style="top:590px;font-size:88px;white-space:nowrap">ЦЕ НАПОЛОВИНУ <span class="k">ЦУКОР.</span></div>
-<div class="ln" id="d1" style="top:800px;font-size:96px">5 ПЛИТОК:<br>ВІД ГІРШОЇ ДО <span class="r">КРАЩОЇ</span>,<br>ЯКЩО ХУДНЕШ</div>
+<div class="ln" id="d1" style="top:790px;font-size:96px;line-height:1.14">5 ПЛИТОК:<br>ВІД ГІРШОЇ ДО <span class="r">КРАЩОЇ</span>,<br>ЯКЩО ХУДНЕШ</div>
 <div id="pin"><b>ВІД ГІРШОЇ ДО КРАЩОЇ</b><br>ЗА ЦУКРОМ І СКЛАДОМ · НА 100 Г</div>
 <div id="items"></div>
 <div class="sm" id="lab" style="left:100px;top:1075px"></div>
@@ -89,8 +89,8 @@ const row=ITEMS.map((it,i)=>{const g=el('g',{});bar(g,{w:160,h:128,fill:it.fill,
 const big=bar($('g'),{w:700,h:520,fill:'#3D070A',sq:'#5C0A0D'});big.setAttribute('opacity',0);
 const topRow=el('g',{});const tw=700;
 // финал: «чверть»
-const q=bar($('g'),{w:520,h:110,fill:'#3D070A',sq:'#5C0A0D',stroke:'#FFFFFF',sw:5});q.setAttribute('opacity',0);
-function quarterOnly(b){b.sq.forEach((s,i)=>s.setAttribute('opacity',i<5?1:0))}
+const q=el('g',{});for(let i=0;i<5;i++)el('rect',{x:i*124,y:0,width:110,height:110,rx:10,fill:'#0A0A0A',stroke:'#FFFFFF','stroke-width':6},q);q.setAttribute('opacity',0);
+function quarterOnly(b){}
 function setT(t){
   // фон
   const redOp=t<2?1:t<2.1?1-(t-2)/0.1:t>=18?cl((t-18)/0.15):0;
@@ -131,16 +131,16 @@ function setT(t){
   word($('c1'),t,14,16);
   row.forEach((g,i)=>{if(t<14||t>=16){g.setAttribute('opacity',0);return}const p=ease(cl((t-14-i*0.05)/0.35));
     const x=lerp(SX(i)+((150-160)/2),40+i*204,p),y=lerp(SY,900,p);g.setAttribute('opacity',1-cl((t-15.85)/0.15));g.setAttribute('transform',`translate(${x},${y})`);
-    const f=(i>=3&&t>=14.5&&t<14.9)?(Math.floor((t-14.5)/0.1)%2?'#B3B3B3':'#E1141B'):(i>=3&&t>=14.9?'#E1141B':'#B3B3B3');g.kt.setAttribute('fill',f);
+    const f=(i>=3&&t>=14.5&&t<14.9)?(Math.floor((t-14.5)/0.1)%2?'#B3B3B3':'#E1141B'):'#B3B3B3';g.kt.setAttribute('fill',f);
     const s=i<2?cl((t-15-i*0.1)/0.2):0;g.st.setAttribute('x2',-10+180*s);g.st.setAttribute('y2',140-150*s);g.st.setAttribute('opacity',s>0?1:0)});
   // порция
   word($('p1'),t,16,18);word($('p2'),t,16.2,18);
-  if(t>=16&&t<18){const p=cl((t-16)/0.3);big.setAttribute('opacity',1-cl((t-17.85)/0.15));big.setAttribute('transform',`translate(190,${880-(1-back(p))*900})`);
+  if(t>=16&&t<18){const p=cl((t-16)/0.3);big.setAttribute('opacity',1-cl((t-17.85)/0.15));big.setAttribute('transform',`translate(130,${880-(1-back(p))*900})`);
     const br=ease(cl((t-16.4)/0.3));big.sq.forEach((s,i)=>{if(i<5){s.setAttribute('transform',`translate(${br*120},${-br*60})`);s.setAttribute('stroke',br>0?'#E1141B':'none');s.setAttribute('stroke-width',6)}else s.setAttribute('opacity',1-0.7*br)});
   } else big.setAttribute('opacity',0);
   // финал
   word($('f1'),t,18,null);
-  if(t>=18.2){const p=cl((t-18.2)/0.35);q.setAttribute('opacity',1);q.setAttribute('transform',`translate(280,${1180-(1-back(p))*700})`);quarterOnly(q);}else q.setAttribute('opacity',0);
+  if(t>=18.2){const p=cl((t-18.2)/0.35);q.setAttribute('opacity',1);q.setAttribute('transform',`translate(234,${1180-(1-back(p))*700})`);quarterOnly(q);}else q.setAttribute('opacity',0);
   $('nick').style.opacity=t>=18.4?cl((t-18.4)/0.2):0;
 }
 quarterOnly(q);

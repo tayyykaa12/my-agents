@@ -66,30 +66,30 @@ const LAM=el('g',{stroke:'#2E2E2E','stroke-width':4},FIG);for(let i=0;i<14;i++)e
 const RUG=el('g',{},FIG);el('rect',{x:760,y:880,width:200,height:90,rx:10,stroke:'#B3B3B3'},RUG);el('path',{d:'M740 990 L980 860',stroke:'#E1141B','stroke-width':10},RUG);
 const ARR=el('g',{stroke:'#E1141B','stroke-width':9},FIG);
 const ARR1=el('path',{},ARR),ARR2=el('path',{},ARR);
-const BAR=el('g',{},FIG);const BARo=el('rect',{x:0,y:0,width:240,height:26,rx:6,stroke:'#B3B3B3','stroke-width':4},BAR);const BARf=el('rect',{x:0,y:0,width:0,height:26,rx:6,fill:'#E1141B',stroke:'none'},BAR);
-const BARt=el('text',{x:250,y:24,'font-family':'Oswald','font-weight':700,'font-size':40,fill:'#E1141B',stroke:'none'},BAR);BARt.textContent='80%';
-const DOTS=[0,1,2].map(i=>el('circle',{cx:0,cy:0,r:14,fill:'#2E2E2E',stroke:'none'},FIG));
+const TOE=el('circle',{r:22,stroke:'#fff','stroke-width':5,opacity:0},FIG);const BAR=el('g',{},FIG);const BARo=el('rect',{x:0,y:0,width:28,height:170,rx:6,stroke:'#B3B3B3','stroke-width':4},BAR);const BARf=el('rect',{x:0,y:170,width:28,height:0,rx:6,fill:'#E1141B',stroke:'none'},BAR);
+const BARt=el('text',{x:40,y:60,'font-family':'Oswald','font-weight':700,'font-size':40,fill:'#E1141B',stroke:'none'},BAR);BARt.textContent='80%';
+const DOTS=[0,1,2].map(i=>{const e=el('text',{x:0,y:0,'font-family':'Oswald','font-weight':600,'font-size':52,fill:'#B3B3B3',stroke:'none','text-anchor':'middle'},FIG);e.textContent=String(i+1);return e});
 const P=(x,y)=>`${x.toFixed(1)} ${y.toFixed(1)}`;
 const FY=980, TH=190, SHN=180, TOR=230, ARML=190;
 function ik(H,F,a,b,up){const dx=F[0]-H[0],dy=F[1]-H[1],d=Math.min(Math.hypot(dx,dy),a+b-1);const ang=Math.atan2(dy,dx);const c=Math.acos(cl((a*a+d*d-b*b)/(2*a*d),-1,1));const s=up?-1:1;return [H[0]+a*Math.cos(ang+s*c),H[1]+a*Math.sin(ang+s*c)]}
 // стоя: h — степень наклона 0..1, mode 1/2
 function stand(h,mode,pulse){
   const F=[600,FY];const kb=lerp(8,14,h)*D2R;const K=[F[0]+Math.sin(kb)*SHN,F[1]-Math.cos(kb)*SHN];
-  const tT=lerp(4,30,h)*D2R;const H=[K[0]-Math.sin(tT)*TH,K[1]-Math.cos(tT)*TH];
-  const tr=lerp(2,72,h)*D2R;const S=[H[0]+Math.sin(tr)*TOR,H[1]-Math.cos(tr)*TOR];
+  const tT=lerp(4,55,h)*D2R;const H=[K[0]-Math.sin(tT)*TH,K[1]-Math.cos(tT)*TH];
+  const tr=lerp(2,75,h)*D2R;const S=[H[0]+Math.sin(tr)*TOR,H[1]-Math.cos(tr)*TOR];
   const hd=[S[0]+Math.sin(tr)*50,S[1]-Math.cos(tr)*50];
   BODY.setAttribute('d',`M${P(...F)} L${P(...K)} L${P(...H)} L${P(...S)} M${P(F[0],F[1])} l60 0`);
   HEAD.setAttribute('cx',hd[0]);HEAD.setAttribute('cy',hd[1]);
-  const hand=[S[0]+6,S[1]+ARML];
+  const hx=Math.min(S[0]+6,K[0]+36);const hand=[hx,S[1]+Math.sqrt(Math.max(0,(ARML+40)**2-(S[0]-hx)**2))-(h<0.05?40:0)];
   ARM.setAttribute('d',`M${P(...S)} L${P(...hand)}`);
   BP.setAttribute('transform',`translate(${hand[0]},${hand[1]+40}) scale(.8)`);
   const off=-14, w=10+(pulse||0)*6;
   HS.setAttribute('d',`M${P(H[0]+off,H[1]+8)} L${P(K[0]+off,K[1]-6)}`);HS.setAttribute('stroke-width',w);
-  if(mode==2){const R=[F[0]-120,FY];const RK=ik(H,R,TH,SHN,false);LEG2.setAttribute('d',`M${P(...H)} L${P(...RK)} L${P(...R)}`);
+  if(mode==2){const R=[F[0]-25,FY];const HL=[R[0]-35,FY-35];const RK=ik(H,HL,TH,SHN-20,false);LEG2.setAttribute('d',`M${P(...H)} L${P(...RK)} L${P(...HL)} L${P(...R)}`);TOE.setAttribute('cx',R[0]);TOE.setAttribute('cy',R[1]-4);TOE.setAttribute('opacity',1);
     HS2.setAttribute('d',`M${P(H[0]+off,H[1]+8)} L${P(RK[0]+off,RK[1]-6)}`);
-    const C=[F[0]+150,FY];CH.setAttribute('transform',`translate(${C[0]},${C[1]})`);CH.setAttribute('opacity',1);
+    const C=[F[0]+230,FY];CH.setAttribute('transform',`translate(${C[0]},${C[1]})`);CH.setAttribute('opacity',1);
     ARM2.setAttribute('d',`M${P(...S)} L${P(C[0],C[1]-370)}`);ARM2.setAttribute('opacity',1);LEG2.setAttribute('opacity',1);HS2.setAttribute('opacity',1);
-  } else {CH.setAttribute('opacity',0);ARM2.setAttribute('opacity',0);LEG2.setAttribute('opacity',0);HS2.setAttribute('opacity',0)}
+  } else {TOE.setAttribute('opacity',0);CH.setAttribute('opacity',0);ARM2.setAttribute('opacity',0);LEG2.setAttribute('opacity',0);HS2.setAttribute('opacity',0)}
   ARM.setAttribute('opacity',1);BP.setAttribute('opacity',1);SOCKS.setAttribute('opacity',0);LAM.setAttribute('opacity',0);
   return {H,K,F};
 }
@@ -109,21 +109,21 @@ function lie(b,s,pulse){ // b — высота моста 0..1, s — вынос
 const T=[
  [3.3,4.8,'<div style="font-weight:700;font-size:72px"><span class="r">1</span> · РУМУНСЬКА ТЯГА</div><div style="font-weight:600;font-size:60px;margin-top:12px">РЮКЗАК 5–8 КГ</div>'],
  [4.8,6.8,'<div style="font-weight:600;font-size:60px">ТАЗ НАЗАД, РЮКЗАК ЇДЕ<br>ВЗДОВЖ НІГ. ВНИЗ — <span class="r">3 С</span></div>'],
- [6.8,8.3,'<div style="font-weight:700;font-size:72px"><span class="r">ТЯГНЕТЬСЯ</span> ПІД ВАГОЮ</div><div style="font-weight:700;font-size:80px;color:#E1141B;margin-top:10px">3 × 12</div>'],
+ [6.8,8.3,'<div style="font-weight:700;font-size:72px"><span class="r">ТЯГНЕТЬСЯ</span> ПІД ВАГОЮ</div><div style="font-weight:700;font-size:80px;color:#fff;margin-top:10px">3 × 12</div>'],
  [8.3,9.8,'<div style="font-weight:700;font-size:72px"><span class="r">2</span> · ТЯГА «ПІДНІЖКА»</div><div style="font-weight:600;font-size:60px;margin-top:12px">РУКА НА СТІЛЬЦІ</div>'],
  [9.8,11.8,'<div style="font-weight:600;font-size:60px">ЗАДНЯ НОГА НА НОСКУ.<br><span class="r">80%</span> ВАГИ — НА ПЕРЕДНІЙ</div>'],
- [11.8,13.8,'<div style="font-weight:700;font-size:72px">РЮКЗАК ТЯГНЕ <span class="r">ОДНА</span> НОГА</div><div style="font-weight:700;font-size:80px;color:#E1141B;margin-top:10px">3 × 10 НА НОГУ</div>'],
+ [11.8,13.8,'<div style="font-weight:700;font-size:72px">РЮКЗАК ТЯГНЕ <span class="r">ОДНА</span> НОГА</div><div style="font-weight:700;font-size:80px;color:#fff;margin-top:10px">3 × 10 НА НОГУ</div>'],
  [13.8,15.3,'<div style="font-weight:700;font-size:72px"><span class="r">3</span> · КОВЗАННЯ П\'ЯТАМИ</div><div style="font-weight:600;font-size:60px;margin-top:12px">ЛАМІНАТ, НЕ КИЛИМ</div>'],
  [15.3,17.3,'<div style="font-weight:600;font-size:60px">ТАЗ УГОРІ. П\'ЯТИ ВИЇЖДЖАЮТЬ<br>ЗА <span class="r">3 С</span> — І НАЗАД</div>'],
- [17.3,18.8,'<div style="font-weight:700;font-size:72px"><span class="r">ДВІ</span> РОБОТИ ОДРАЗУ</div><div style="font-weight:700;font-size:80px;color:#E1141B;margin-top:10px">3 × 8</div>'],
+ [17.3,18.8,'<div style="font-weight:700;font-size:72px"><span class="r">ДВІ</span> РОБОТИ ОДРАЗУ</div><div style="font-weight:700;font-size:80px;color:#fff;margin-top:10px">3 × 8</div>'],
 ].map(([a,b,h])=>{const d=document.createElement('div');d.className='tl';d.style.top='1090px';d.innerHTML=h;$('tx').appendChild(d);return {a,b,d}});
-function dots(t,t0,show){DOTS.forEach((d,i)=>{d.setAttribute('cx',880+i*44);d.setAttribute('cy',560);d.setAttribute('opacity',show?1:0);d.setAttribute('fill',t>=t0+i*0.5?'#E1141B':'#2E2E2E')})}
+function dots(t,t0,show){DOTS.forEach((d,i)=>{d.setAttribute('x',800+i*70);d.setAttribute('y',1060);d.setAttribute('opacity',show?1:0);const on=t>=t0+i*0.5&&t<t0+(i+1)*0.5;d.setAttribute('fill',on?'#E1141B':'#B3B3B3')})}
 function setT(t){
   const redOp=t<2?1:t<2.1?1-(t-2)/0.1:t>=18.8?cl((t-18.8)/0.15):0;$('red').style.opacity=redOp;$('hzc').style.opacity=t>=2&&t<18.8?1:0;
   const sh=t>=2&&t<2.2?6*Math.sin(t*120):0;$('stage').style.transform=`translate(${sh}px,${sh*0.6}px)`;
   word($('h1'),t,0,2.0);word($('h2'),t,0.5,2.0);word($('h3'),t,1.0,2.0);
   // дроп
-  word($('d1'),t,2.0,3.0);['w1','w2','w3'].forEach((w,i)=>{$(w).style.color=(t>=2+i*0.2&&t<2.2+i*0.2)?'#E1141B':'#fff'});
+  word($('d1'),t,2.0,2.8);['w1','w2','w3'].forEach((w,i)=>{$(w).style.color=(i==0?(t>=2&&t<3):(t>=2+i*0.2&&t<2.2+i*0.2))?'#E1141B':'#fff'});
   icons.forEach((ic,i)=>{const t0=2+i*0.2;let on=(t>=t0&&t<3)||t>=18.9;let x=290+i*250,y=920;if(t>=18.9){y=1020;}
     if(!on){ic.setAttribute('opacity',0);return}const p=t<3?cl((t-t0)/0.35):cl((t-18.9-i*0.1)/0.35);
     ic.setAttribute('opacity',t<3?1-cl((t-2.85)/0.15):(t>=18.9+i*0.1?1:0));ic.setAttribute('transform',`translate(${x},${y-(1-back(p))*800}) scale(1.6)`)});
@@ -144,7 +144,7 @@ function setT(t){
   } else if(t<13.8){let h=0;if(t>=11.8&&t<13.3)h=io((t-11.8)/1.5);else if(t>=13.3)h=1-io((t-13.3)/0.5);
     stand(h,2,0);dots(t,11.8,t>=11.8&&t<13.3);
     if(t<8.8){CH.setAttribute('transform',`translate(${750+(1-ease(cl((t-8.3)/0.5)))*400},${FY})`)}
-    if(t>=9.8&&t<11.8){BAR.setAttribute('opacity',1);BAR.setAttribute('transform','translate(700,330)');BARf.setAttribute('width',240*0.8*ease(cl((t-10)/0.6)))}
+    if(t>=9.8&&t<11.8){BAR.setAttribute('opacity',1);BAR.setAttribute('transform','translate(690,800)');const bh=170*0.8*ease(cl((t-10)/0.6));BARf.setAttribute('height',bh);BARf.setAttribute('y',170-bh)}
     HS2.setAttribute('stroke',t>=11.8?'#2E2E2E':'#2E2E2E');
   } else {let b=0,s=0,pu=0;
     b=t<15.3?0:io(cl((t-15.3)/0.3));
@@ -162,7 +162,7 @@ function setT(t){
 }
 setT(0);
 </script>
-<style>.rib{position:absolute;left:70px;transform:rotate(-3deg);transform-origin:left center;z-index:5}
+<style>.f{stroke-width:11}.rib{position:absolute;left:70px;transform:rotate(-3deg);transform-origin:left center;z-index:5}
 .rib span{display:inline-block;background:linear-gradient(90deg,#E1141B,#A50E14);color:#fff;font:700 76px/1 Oswald,sans-serif;text-transform:uppercase;padding:14px 26px 18px}</style>
 <div class="rib" style="top:330px"><span>ЗАДНЯ ПОВЕРХНЯ СТЕГНА</span></div>
 <div class="rib" style="top:440px"><span>ВДОМА: РЮКЗАК, СТІЛЕЦЬ,</span></div>
