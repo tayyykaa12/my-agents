@@ -74,9 +74,9 @@ const FY=980, TH=190, SHN=180, TOR=230, ARML=190;
 function ik(H,F,a,b,up){const dx=F[0]-H[0],dy=F[1]-H[1],d=Math.min(Math.hypot(dx,dy),a+b-1);const ang=Math.atan2(dy,dx);const c=Math.acos(cl((a*a+d*d-b*b)/(2*a*d),-1,1));const s=up?-1:1;return [H[0]+a*Math.cos(ang+s*c),H[1]+a*Math.sin(ang+s*c)]}
 // стоя: h — степень наклона 0..1, mode 1/2
 function stand(h,mode,pulse){
-  const F=[600,FY];const kb=lerp(8,14,h)*D2R;const K=[F[0]+Math.sin(kb)*SHN,F[1]-Math.cos(kb)*SHN];
-  const tT=lerp(4,55,h)*D2R;const H=[K[0]-Math.sin(tT)*TH,K[1]-Math.cos(tT)*TH];
-  const tr=lerp(2,75,h)*D2R;const S=[H[0]+Math.sin(tr)*TOR,H[1]-Math.cos(tr)*TOR];
+  const F=[600,FY];const kb=lerp(10,12,h)*D2R;const K=[F[0]+Math.sin(kb)*SHN,F[1]-Math.cos(kb)*SHN];
+  const tT=lerp(4,40,h)*D2R;const H=[K[0]-Math.sin(tT)*TH,K[1]-Math.cos(tT)*TH];
+  const tr=lerp(2,80,h)*D2R;const S=[H[0]+Math.sin(tr)*TOR,H[1]-Math.cos(tr)*TOR];
   const hd=[S[0]+Math.sin(tr)*50,S[1]-Math.cos(tr)*50];
   BODY.setAttribute('d',`M${P(...F)} L${P(...K)} L${P(...H)} L${P(...S)} M${P(F[0],F[1])} l60 0`);
   HEAD.setAttribute('cx',hd[0]);HEAD.setAttribute('cy',hd[1]);
@@ -85,7 +85,7 @@ function stand(h,mode,pulse){
   BP.setAttribute('transform',`translate(${hand[0]},${hand[1]+40}) scale(.8)`);
   const off=-14, w=10+(pulse||0)*6;
   HS.setAttribute('d',`M${P(H[0]+off,H[1]+8)} L${P(K[0]+off,K[1]-6)}`);HS.setAttribute('stroke-width',w);
-  if(mode==2){const R=[F[0]-25,FY];const HL=[R[0]-35,FY-35];const RK=ik(H,HL,TH,SHN-20,false);LEG2.setAttribute('d',`M${P(...H)} L${P(...RK)} L${P(...HL)} L${P(...R)}`);TOE.setAttribute('cx',R[0]);TOE.setAttribute('cy',R[1]-4);TOE.setAttribute('opacity',1);
+  if(mode==2){const R=[F[0]-25,FY];const HL=[R[0]-35,FY-35];const RK=ik(H,HL,155,150,false);LEG2.setAttribute('d',`M${P(...H)} L${P(...RK)} L${P(...HL)} L${P(...R)}`);TOE.setAttribute('cx',R[0]);TOE.setAttribute('cy',R[1]-4);TOE.setAttribute('opacity',1);
     HS2.setAttribute('d',`M${P(H[0]+off,H[1]+8)} L${P(RK[0]+off,RK[1]-6)}`);
     const C=[F[0]+230,FY];CH.setAttribute('transform',`translate(${C[0]},${C[1]})`);CH.setAttribute('opacity',1);
     ARM2.setAttribute('d',`M${P(...S)} L${P(C[0],C[1]-370)}`);ARM2.setAttribute('opacity',1);LEG2.setAttribute('opacity',1);HS2.setAttribute('opacity',1);
@@ -101,7 +101,7 @@ function lie(b,s,pulse){ // b — высота моста 0..1, s — вынос
   ARM.setAttribute('d',`M${P(...Sh)} L${P(Sh[0]+170,FY-6)}`);
   HS.setAttribute('d',`M${P(H[0]+4,H[1]+14)} L${P(K[0]+4,K[1]+14)}`);HS.setAttribute('stroke-width',10+(pulse||0)*6);
   SOCKS.innerHTML='';const so=el('path',{d:`M${P(Pp[0]-10,Pp[1]-30)} l0 20 q0 18 18 18 h40`,stroke:'#fff','stroke-width':12},SOCKS);
-  SOCKS.setAttribute('opacity',1);LAM.setAttribute('opacity',1);
+  SOCKS.setAttribute('opacity',1);LAM.setAttribute('opacity',1);TOE.setAttribute('opacity',0);
   BP.setAttribute('opacity',0);CH.setAttribute('opacity',0);ARM2.setAttribute('opacity',0);LEG2.setAttribute('opacity',0);HS2.setAttribute('opacity',0);ARM.setAttribute('opacity',1);
   return {H,K,P:Pp};
 }
