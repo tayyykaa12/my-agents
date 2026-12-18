@@ -17,8 +17,9 @@ body{background:#000}
 #pin b{color:#fff;font-weight:600}#cnt b{color:#E1141B}
 svg{overflow:visible}
 .tag{position:absolute;font:700 44px Montserrat;padding:2px 18px;border:4px solid #B3B3B3;color:#B3B3B3;border-radius:10px;opacity:0;background:#0A0A0A}
-.nick{position:absolute;left:0;width:1080px;text-align:center;top:1520px;font:500 34px Montserrat;color:#fff;opacity:0}
-#bog{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+.nick{position:absolute;left:0;width:1080px;text-align:center;top:1650px;font:500 34px Montserrat;color:#fff;opacity:0}
+#bog{-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 98%);mask-image:linear-gradient(180deg,#000 66%,transparent 98%)}
+#h1{z-index:5}#rainc{position:absolute;inset:0;clip-path:inset(700px 0 0 0);z-index:1}
 </style>
 <div id="v">
 <div class="hz" id="hzc"></div><div class="hz" id="glow"></div><div class="hz" id="red"></div><div class="hz" id="vig"></div>
@@ -36,7 +37,7 @@ return {
 grechka:`<path d="M50 40 L150 40 L162 190 L38 190 Z" fill="${f}" ${s}/><path d="M50 40 L60 22 L140 22 L150 40" ${s}/>${T('ГРЕЧКА',120,28)}${[0,1,2,3,4].map(i=>`<circle cx="${70+i*15}" cy="${150+(i%2)*10}" r="5" fill="${c}"/>`).join('')}`,
 kinoa:`<path d="M50 40 L150 40 L162 190 L38 190 Z" fill="${f}" ${s}/><path d="M50 40 L60 22 L140 22 L150 40" ${s}/>${T('КІНОА',120,30)}`,
 syr:`<rect x="30" y="60" width="140" height="110" rx="14" fill="${f}" ${s}/><path d="M30 92 H170" ${s}/>${T('СИР 5%',145,34)}`,
-puding:`<path d="M48 60 H152 L138 185 H62 Z" fill="${f}" ${s}/><path d="M40 60 H160" ${s}/>${T('PROTEIN',130,24)}`,
+puding:`<path d="M48 60 H152 L138 185 H62 Z" fill="${f}" ${s}/><path d="M40 60 H160" ${s}/>${T('PROTEIN',128,18)}`,
 nasinnya:`<path d="M30 110 Q30 175 100 178 Q170 175 170 110 Q140 128 100 128 Q60 128 30 110 Z" fill="${f}" ${s}/><path d="M30 110 Q20 70 50 80 M170 110 Q182 72 152 80" ${s}/>${[[60,112],[80,104],[95,118],[112,108],[70,124],[100,128],[124,116],[85,116],[52,120]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="${c}"/>`).join('')}`,
 chia:`<path d="M30 110 Q30 175 100 178 Q170 175 170 110 Q140 128 100 128 Q60 128 30 110 Z" fill="${f}" ${s}/><path d="M30 110 Q20 70 50 80 M170 110 Q182 72 152 80" ${s}/>${[[60,114],[78,106],[95,120],[112,110],[80,124]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`).join('')}`,
 yaytsya:`<path d="M60 50 C25 50 22 160 62 168 C102 160 98 50 60 50 Z" fill="${f}" ${s}/><path d="M140 60 C105 60 102 168 142 176 C182 168 178 60 140 60 Z" fill="${f}" ${s}/>`,
@@ -53,7 +54,7 @@ function svg(kind,c,size){return `<svg width="${size}" height="${size}" viewBox=
 // ---------- данные ----------
 const ITEMS=[
  {sc:'A',p:'grechka',a:'kinoa',tags:1,cross:1,l:['<span class="r">1</span> · ГРЕЧКА','13 Г БІЛКА — ЯК У <span class="r">КІНОА</span>','У РАЗИ ДЕШЕВША'],m:{type:'lab',a:'13 Г',b:'14 Г'}},
- {sc:'B',p:'syr',a:'puding',cross:1,l:['<span class="r">2</span> · СИР 5%','200 Г — <span class="r">34</span> Г БІЛКА','«ПРОТЕЇНОВИЙ» ПУДИНГ — 20 Г'],m:{type:'bars',a:34,b:20}},
+ {sc:'B',p:'syr',a:'puding',cross:1,l:['<span class="r">2</span> · СИР 5%','200 Г — <span class="r">34</span> Г БІЛКА','«ПРОТЕЇНОВИЙ» ПУДИНГ&nbsp;—&nbsp;20&nbsp;Г'],m:{type:'bars',a:34,b:20}},
  {sc:'A',p:'nasinnya',a:'chia',cross:1,l:['<span class="r">3</span> · ГАРБУЗОВЕ НАСІННЯ','30 Г — <span class="r">9</span> Г БІЛКА','У ЧІА — 5 Г'],m:{type:'dots',a:9,b:5}},
  {sc:'B',p:'yaytsya',a:'pechyvo',tags:1,cross:1,l:['<span class="r">4</span> · ЯЙЦЯ','2 ШТ — 13 Г БІЛКА','<span class="r">ДЕШЕВШЕ</span> ЗА ПРОТЕЇНОВЕ ПЕЧИВО']},
  {sc:'A',p:'buryak',a:'brokoli',tags:1,cross:1,l:['<span class="r">5</span> · БУРЯК','4 Г КЛІТКОВИНИ НА 90 ККАЛ','<span class="r">ДЕШЕВШИЙ</span> ЗА БРОКОЛІ ВЗИМКУ']},
@@ -68,7 +69,7 @@ const RAIN=['grechka','syr','nasinnya','yaytsya','buryak','pechinka','khlib'];
 window.END=24.0;
 // ---------- построение ----------
 const L=document.getElementById('L');let html='';
-RAIN.forEach((k,i)=>html+=`<div class="ab" id="rn${i}" style="left:0;top:0;opacity:0">${svg(k,W,230)}</div>`);
+html+='<div id="rainc">';RAIN.forEach((k,i)=>html+=`<div class="ab" id="rn${i}" style="left:0;top:0;opacity:0">${svg(k,W,230)}</div>`);html+='</div>';
 html+=`<div class="tx" id="h1" style="left:60px;width:960px;top:430px;font-size:104px;text-align:center">${HOOK1.map((w,i)=>`<span class="w" id="hw${i}">${w}</span>`).join(' ')}</div>`;
 html+=`<div class="tx" id="h2" style="left:60px;width:560px;top:440px;font-size:84px">${HOOK2}</div>`;
 html+=`<div class="tag" id="tagh" style="left:90px;top:160px;transform-origin:50% -120px">₴₴₴</div>`;
@@ -101,7 +102,7 @@ function metric(k,it,t,t0,box){const m=$('m'+k);if(!it.m){return}
  if(e.type==='bars'){const mx=Math.max(e.a,e.b),H=box.H||200;h=`<div style="display:flex;align-items:flex-end;gap:40px;height:${H+60}px">`+[[e.a,W],[e.b,G]].map(([v,c])=>`<div style="text-align:center;font:700 40px Oswald;color:${c}"><div style="opacity:${p}">${e.unit?(v+'×'):v}</div><div style="width:90px;height:${H*v/mx*eo(p)}px;background:${c}"></div></div>`).join('')+'</div>'}
  if(e.type==='dots'){const n1=Math.floor(cl((t-t0-.4)/.05,0,e.a)),n2=Math.floor(cl((t-t0-.4)/.05,0,e.b));
   const dot=(c,on)=>`<span style="display:inline-block;width:34px;height:34px;border-radius:50%;margin:5px;background:${on?c:'transparent'};border:3px solid ${c}"></span>`;
-  h=`<div style="display:flex;gap:50px"><div style="width:${box.w1}px">${Array.from({length:e.a},(_,i)=>dot(e.red?R:W,i<n1)).join('')}</div><div style="width:${box.w2}px">${Array.from({length:e.b},(_,i)=>dot(G,i<n2)).join('')}</div></div>`}
+  h=`<div style="display:flex;gap:${box.gap||50}px"><div style="width:${box.w1}px;text-align:${box.c?'center':'left'}">${Array.from({length:e.a},(_,i)=>dot(e.red?R:W,i<n1)).join('')}</div><div style="width:${box.w2}px;text-align:${box.c?'center':'left'}">${Array.from({length:e.b},(_,i)=>dot(G,i<n2)).join('')}</div></div>`}
  m.innerHTML=h;place(m,box.x,box.y,lin(t,t0+.3,.2))}
 // ---------- кадр ----------
 function setT(t){
@@ -126,7 +127,7 @@ function setT(t){
  const inB=(t0)=>{const p=eo(lin(t,t0,.2));return 1080-(1080-540)*p};
  if(t>=2.0&&t<3.7){bOn=1;bx=inB(2.0);sh=t<2.3?Math.sin(t*90)*6:0;if(t>=3.5)bx=540+eo(lin(t,3.5,.2))*600}
  ITEMS.forEach((it,k)=>{const t0=3.7+k*2.5;if(it.sc==='B'&&t>=t0&&t<t0+2.5){bOn=1;bx=inB(t0);if(t>t0+2.2)bx=540+eo(lin(t,t0+2.2,.3))*600}});
- if(t>=21.2){bOn=1;bw=520;const p=eo(lin(t,21.2,.3));bx=480;by=880+(1-p)*600}
+ if(t>=21.2){bOn=1;bw=520;const p=eo(lin(t,21.2,.3));bx=480;by=990+(1-p)*600}
  const sc=bw/665;bog.style.width=bw+'px';bog.style.opacity=bOn;bog.style.left=(bx+sh)+'px';bog.style.top=by+'px';
  // свечение сцены B
  let gl=0;ITEMS.forEach((it,k)=>{const t0=3.7+k*2.5;if(it.sc==='B'&&t>=t0&&t<t0+2.5)gl=1});if(t>=2.0&&t<3.7)gl=1;$('glow').style.opacity=gl;
@@ -150,9 +151,9 @@ function setT(t){
    let slide=it.cross&&t>t0+1.75?eo(lin(t,t0+1.75,.3))*700:0;place(ta,ax+as/2-70+slide,A?ay+as+10:ay-80,o)}
   // метрики
   const box=A?{x:340,y:300+90,w1:400,w2:190,gap:40}:{x:70,y:780,w1:330,w2:200,gap:20};
-  if(it.m){if(it.m.type==='lab')Object.assign(box,A?{x:340,y:420,w1:400,w2:300,gap:40}:{});
+  if(it.m){if(it.m.type==='lab')Object.assign(box,A?{x:340,y:400,w1:400,w2:300,gap:40}:{});
    if(it.m.type==='bars')Object.assign(box,A?{x:430,y:395,H:55}:{x:70,y:700,H:170});
-   if(it.m.type==='dots')Object.assign(box,A?{x:180,y:380,w1:440,w2:280}:{x:60,y:800,w1:330,w2:120});
+   if(it.m.type==='dots')Object.assign(box,A?{x:340,y:548,w1:400,w2:230,gap:40,c:1}:{x:60,y:800,w1:330,w2:120});
    metric(k,it,t,t0,box);$('m'+k).style.opacity=$('m'+k).style.opacity*(1-out)}
  });
  // финал
