@@ -10,3 +10,4 @@
 | drenazh-truba.jpg | К7: дренаж/водоотвод | Brooke Balentine | https://unsplash.com/photos/fOXbIKNRmBU |
 | asfalt-ukladnyk.jpg | К7: асфальт/ЗБВ | Vadym Alyekseyenko | https://unsplash.com/photos/BNky62CkiFY |
 | katok.jpg | К8: ущільнення шарами | Daniel Begel | https://unsplash.com/photos/AVPJlicCwjM |
+| generator-peresuvnyi.jpg | К15 21.12: обложка, пересувний генератор (логотип производителя размыт) | - Kenny | https://unsplash.com/photos/aQQgXiYJ4kU |
