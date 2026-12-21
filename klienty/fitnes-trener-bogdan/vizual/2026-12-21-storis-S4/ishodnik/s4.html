@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#000}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0A0A0A;color:#fff;font-family:Montserrat}
+.hz{position:absolute;inset:0}
+.wrap{position:absolute;left:72px;right:72px}
+.big{font:700 104px/1.04 Oswald;text-transform:uppercase}
+.tx{font:500 36px/1.45 Montserrat}
+.r{color:#E1141B}
+.nick{position:absolute;left:72px;top:1600px;font:600 26px Montserrat;color:#B3B3B3}
+.a{opacity:0;will-change:opacity,filter,transform}
+.ic{text-align:center;font:600 30px Montserrat;color:#B3B3B3}
+</style>
+<div id="v"></div>
+<script>
+const N=+new URLSearchParams(location.search).get('n')||1;
+const W='#fff',G='#6E6E6E',R='#E1141B';
+const s=(c,w=7)=>`stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+const ICO={
+ thy:c=>`<path d="M100 120 C84 150 40 172 30 130 C22 92 44 52 70 60 C86 66 92 96 100 104 C108 96 114 66 130 60 C156 52 178 92 170 130 C160 172 116 150 100 120 Z" ${s(c)}/><path d="M100 104 V150" ${s(c,5)}/>`,
+ adr:c=>`<g transform="translate(100 125) scale(1.35) translate(-100 -140)"><path d="M60 110 C30 112 26 168 56 178 C86 186 96 150 84 128 Z" ${s(c)}/><path d="M140 110 C170 112 174 168 144 178 C114 186 104 150 116 128 Z" ${s(c)}/><path d="M44 112 Q62 82 86 108 Z" ${s(c)}/><path d="M156 112 Q138 82 114 108 Z" ${s(c)}/></g>`,
+ brain:(c,dot)=>`<path d="M100 40 C80 22 44 30 40 60 C20 66 18 100 34 112 C28 140 56 160 80 150 C88 166 112 166 120 150 C144 160 172 140 166 112 C182 100 180 66 160 60 C156 30 120 22 100 40 Z" ${s(c)}/><path d="M100 40 V150 M62 80 Q78 92 70 110 M138 80 Q122 92 130 110" ${s(c,5)}/>${dot?`<circle cx="100" cy="150" r="13" fill="${R}"/>`:''}`
+};
+const svg=(k,c,z,dot)=>`<svg width="${z}" height="${z}" viewBox="0 0 200 200" style="overflow:visible">${ICO[k](c,dot)}</svg>`;
+const NB=t=>t.replace(/(^| )([А-Яа-яІіЇїЄєҐґ']{1,2}) /g,'$1$2\u00a0').replace(/(^| )([А-Яа-яІіЇїЄєҐґ']{1,2}) /g,'$1$2\u00a0').replace(/ —/g,'\u00a0—');
+let H='';
+if(N===1){window.END=7;
+ H=`<div class="hz" style="background:radial-gradient(circle at 100% 0%,rgba(92,10,13,.85) 0,rgba(92,10,13,.3) 30%,transparent 58%)"></div>
+ <div class="wrap" style="top:300px;display:flex;justify-content:space-around">
+ <div class="a ic" id="i0">${svg('thy',W,200)}</div><div class="a ic" id="i1">${svg('adr',W,200)}</div><div class="a ic" id="i2">${svg('brain',W,200)}</div></div>
+ <div class="wrap a" id="h" style="top:600px"><div class="big">ТТГ — ЧИЙ<br>ЦЕ <span class="r">ГОРМОН</span>?</div></div>
+ <div class="wrap a" id="t" style="top:870px"><div class="tx">${NB('Він є в кожному списку аналізів, коли вага стоїть. Три залози — правильна одна. Розбір — на наступній сторіс.')}</div></div>`}
+if(N===2){window.END=15;
+ H=`<div class="hz" style="background:radial-gradient(circle at 0% 100%,rgba(92,10,13,.85) 0,rgba(92,10,13,.3) 30%,transparent 58%)"></div>
+ <div class="wrap" style="top:270px;height:300px">
+  <div class="a" id="b" style="position:absolute;left:80px;top:10px;text-align:center">${svg('brain',W,230,1)}<div class="ic" style="margin-top:-6px">гіпофіз</div></div>
+  <svg id="ar" style="position:absolute;left:330px;top:100px;overflow:visible" width="300" height="120"><path id="arp" d="M10 60 H250" stroke="${R}" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="260" stroke-dashoffset="260"/><path id="arh" d="M230 30 L265 60 L230 90" stroke="${R}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"/><text id="art" x="130" y="30" fill="#fff" font-family="Oswald" font-weight="700" font-size="40" text-anchor="middle" opacity="0">ТТГ</text></svg>
+  <div class="a" id="th" style="position:absolute;left:660px;top:10px;text-align:center">${svg('thy',W,230)}<div class="ic">щитоподібна</div></div>
+ </div>
+ <div class="wrap a" id="h" style="top:640px"><div class="big" style="font-size:96px">ПРАВИЛЬНО —<br><span class="r">ГІПОФІЗ</span></div></div>
+ <div class="wrap a" id="t" style="top:880px"><div class="tx" style="font-size:37px">${NB('ТТГ — тиреотропний гормон. Його виробляє гіпофіз, маленька залоза в основі мозку, і цим гормоном дає щитоподібній команду працювати. Коли щитоподібна видає менше своїх гормонів, гіпофіз посилює команду, і ТТГ росте. Тому стрілка вгору біля ТТГ у бланку не означає, що щитоподібна «розігналася». Що означають саме твої цифри і чи потрібні ще аналізи, вирішує ендокринолог.')}</div></div>`}
+if(N===3||N===4){window.END=6;
+ H=`<div class="hz" style="background:radial-gradient(circle at 0% 0%,rgba(92,10,13,.85) 0,rgba(92,10,13,.3) 30%,transparent 58%)"></div>
+ <div class="wrap" style="top:250px"><div class="big" style="font-size:84px">ТТГ — ОДИН<br>ІЗ <span class="r">7</span></div></div>
+ ${N===3?'<img src="k1.png" style="position:absolute;left:180px;top:510px;width:680px;height:850px;box-shadow:0 20px 60px #000">':''}
+ <div style="position:absolute;left:880px;top:890px;font:700 72px Oswald;color:${R}">◀</div>
+ <div class="wrap" style="top:1390px"><div class="tx" style="font-size:33px">${NB('Ще 6, коли вага стоїть: загальний аналіз крові, феритин, глюкоза й інсулін натще, вітамін D, B12. Що показує кожен і до якого лікаря з результатом — у каруселі. Натисни на пост.')}</div></div>`}
+H+='<div class="nick">@konoplyanik2.0</div>';
+document.getElementById('v').innerHTML=H;
+const $=i=>document.getElementById(i),cl=(x)=>Math.max(0,Math.min(1,x)),lin=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,3);
+function bi(id,t,t0,d=.35){const e=$(id);if(!e)return;const p=lin(t,t0,d);e.style.opacity=p;e.style.filter=`blur(${(1-p)*16}px)`;e.style.transform=`translateY(${(1-eo(p))*30}px)`}
+function setT(t){
+ if(N===1){['i0','i1','i2'].forEach((k,i)=>bi(k,t,.1+i*.25));bi('h',t,.8);bi('t',t,1.4)}
+ if(N===2){bi('h',t,.1);bi('b',t,.3);bi('th',t,.6);bi('t',t,1.6,.5);
+  $('arp').style.strokeDashoffset=260*(1-eo(lin(t,1.0,.6)));$('arh').setAttribute('opacity',lin(t,1.5,.15));$('art').setAttribute('opacity',lin(t,1.5,.3));
+  // signal thickens twice
+  const pulse=(a)=>Math.sin(lin(t,a,.8)*Math.PI);const w=10+8*Math.max(pulse(4),0)+14*(t>=8?Math.max(pulse(8),eo(lin(t,8.4,.4))):0);
+  $('arp').setAttribute('stroke-width',w);$('arh').setAttribute('stroke-width',w)}
+}
+setT(N===3||N===4?0:0);if(N>=3)window.END=0.1;
+</script>

@@ -1,0 +1,156 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0A0A0A;font-family:Oswald,sans-serif;color:#fff}
+.hz{position:absolute;inset:0}
+#haze{background:radial-gradient(ellipse 75% 45% at 95% 62%,rgba(92,10,13,.85) 0,rgba(92,10,13,.35) 45%,rgba(10,10,10,0) 80%)}
+#glow{background:radial-gradient(ellipse 60% 40% at 78% 58%,rgba(225,20,27,.55) 0,rgba(92,10,13,.5) 45%,rgba(10,10,10,0) 80%);opacity:0}
+#red{background:radial-gradient(ellipse at 50% 40%,#E1141B 0,#E1141B 35%,#A50E14 75%,#5C0A0D 120%)}
+#vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.5) 100%)}
+.ab{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity,filter}
+.tx{position:absolute;text-transform:uppercase;font-weight:700;line-height:1.08;opacity:0}
+.w{display:inline-block}
+.r{color:#E1141B}.k{color:#0A0A0A}.m{color:#B3B3B3}
+#pin{position:absolute;left:60px;top:300px;font:600 44px/1.1 Oswald;text-transform:uppercase;opacity:0}
+#pin small{display:block;font:500 30px Montserrat;color:#B3B3B3;margin-top:10px;text-transform:none}
+#cnt{position:absolute;right:60px;top:280px;text-align:right;opacity:0;transform-origin:100% 0}
+#cntN{font:700 96px/1 Oswald}
+#cntL{font:500 28px Montserrat;color:#B3B3B3;margin-top:6px;letter-spacing:2px}
+#puls{position:absolute;right:30px;top:240px;width:330px;height:180px;border-radius:50%;background:radial-gradient(ellipse,rgba(225,20,27,.6) 0,rgba(225,20,27,0) 70%);opacity:0}
+.nick{position:absolute;left:60px;top:1210px;font:500 32px Montserrat;color:#fff;opacity:0}
+#bog{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 98%);mask-image:linear-gradient(180deg,#000 70%,transparent 98%)}
+#forma{transform-origin:50% 50%}
+.lab{position:absolute;font:600 60px Oswald;opacity:0;text-align:center}
+</style>
+<div id="v">
+<div class="hz" id="haze"></div><div class="hz" id="glow"></div><div class="hz" id="red"></div><div class="hz" id="vig"></div>
+<img id="bog" class="ab" src="c38.png">
+<div id="L"></div>
+<div id="pin">НЕПОМІТНІ ККАЛ ЗА ДЕНЬ<small id="num"></small></div>
+<div id="puls"></div>
+<div id="cnt"><div id="cntN">+0</div><div id="cntL">ККАЛ</div></div>
+<div class="nick" id="nick">@konoplyanik2.0</div>
+</div>
+<script>
+const W='#FFFFFF',G='#6E6E6E',R='#E1141B',M='#B3B3B3';
+function I(kind,c){const s=`stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"`,f='#141414';
+const T=(t,y,sz)=>`<text x="100" y="${y}" fill="${c}" font-family="Oswald" font-weight="700" font-size="${sz}" text-anchor="middle">${t}</text>`;
+return {
+oliya:`<path d="M84 14 H116 V40 L126 56 Q140 70 140 92 V182 Q140 192 130 192 H70 Q60 192 60 182 V92 Q60 70 74 56 L84 40 Z" fill="${f}" ${s}/><path d="M80 14 H120" ${s}/><rect x="70" y="108" width="60" height="50" rx="4" ${s}/>${T('ОЛІЯ',142,20)}`,
+mayo:`<path d="M44 70 H156 V176 Q156 190 142 190 H58 Q44 190 44 176 Z" fill="${f}" ${s}/><rect x="38" y="44" width="124" height="28" rx="6" fill="${f}" ${s}/><path d="M56 104 H144 V156 H56 Z" ${s}/>${T('MAYO',140,26)}`,
+tarilka:`<ellipse cx="96" cy="130" rx="82" ry="34" fill="${f}" ${s}/><ellipse cx="96" cy="126" rx="50" ry="18" ${s}/><path d="M178 40 V170 M166 40 V78 Q166 90 178 90 Q190 90 190 78 V40" ${s}/>`,
+kava:`<path d="M54 64 L66 190 H134 L146 64 Z" fill="${f}" ${s}/><path d="M46 50 H154 L150 66 H50 Z" fill="${f}" ${s}/><path d="M70 36 H130 L136 50 H64 Z" ${s}/><path d="M60 104 H140 M62 140 H138" ${s}/>`,
+tort:`<path d="M20 150 L180 96 V176 L20 176 Z" fill="${f}" ${s}/><path d="M20 150 L180 96" ${s}/><path d="M20 163 L180 136" stroke="${c}" stroke-width="4"/><circle cx="150" cy="80" r="11" fill="${c}"/>`,
+salat:`<path d="M18 96 H182 Q178 178 100 182 Q22 178 18 96 Z" fill="${f}" ${s}/>${[[54,88],[92,80],[130,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" ${s}/><circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join('')}<path d="M150 96 Q160 66 178 72 Q172 92 160 96" ${s}/><path d="M66 96 Q74 70 96 72" ${s}/>`,
+lozhka:`<ellipse cx="62" cy="100" rx="50" ry="34" fill="${f}" ${s}/><path d="M112 100 H192" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M28 92 Q40 50 62 64 Q76 40 92 66 Q106 70 98 94 Q60 104 28 92 Z" fill="${c}" stroke="${c}" stroke-width="3"/>`,
+yaytse:`<path d="M100 22 C46 22 40 150 60 170 Q100 200 140 170 C160 150 154 22 100 22 Z" fill="${f}" ${s}/>`,
+dytyacha:`<ellipse cx="100" cy="130" rx="90" ry="40" fill="${f}" ${s}/><ellipse cx="100" cy="124" rx="58" ry="22" ${s}/>${[[78,118],[96,112],[114,120],[88,128],[106,128],[124,112]].map(([x,y])=>`<path d="M${x-8} ${y} Q${x} ${y-12} ${x+8} ${y}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}<circle cx="40" cy="74" r="10" ${s}/><circle cx="160" cy="74" r="10" ${s}/>`,
+mak:`<ellipse cx="62" cy="100" rx="46" ry="30" fill="${f}" ${s}/><path d="M108 100 H188" stroke="${c}" stroke-width="10" stroke-linecap="round"/>${[[46,96],[64,90],[80,100],[58,106]].map(([x,y])=>`<path d="M${x-8} ${y} Q${x} ${y-12} ${x+8} ${y}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}`,
+vivsyanka:`<path d="M18 92 H182 Q178 176 100 180 Q22 176 18 92 Z" fill="${f}" ${s}/>${[[44,86],[62,80],[80,86],[98,78],[116,85],[134,79],[152,86],[70,72],[108,70],[140,72]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="${c}"/>`).join('')}<path d="M150 40 Q170 20 186 30" ${s}/>`,
+tsukerka:`<ellipse cx="100" cy="100" rx="48" ry="34" fill="${f}" ${s}/><path d="M52 100 L18 72 V128 Z M148 100 L182 72 V128 Z" fill="${f}" ${s}/><path d="M86 72 Q100 100 86 128 M114 72 Q100 100 114 128" stroke="${c}" stroke-width="4" fill="none"/>`,
+}[kind]}
+function svg(kind,c,size){return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" style="overflow:visible">${I(kind,c)}</svg>`}
+const X=(sz,id)=>`<svg width="${sz}" height="${sz}" style="position:absolute;left:0;top:0;overflow:visible"><line id="${id}" x1="10" y1="${sz-10}" x2="${sz-10}" y2="10" stroke="${R}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${sz*1.5}" stroke-dashoffset="${sz*1.5}"/></svg>`;
+
+const HOOK=['4','РЕЧІ,','ЯКІ','<span class="k">НЕПОМІТНО</span>','ДОДАЮТЬ','300+','ККАЛ','ЗА','ДЕНЬ'];
+const SIL=['oliya','mayo','tarilka','kava'];
+const ITEMS=[
+ {t0:4.0,l:['<span class="r">1</span> · ОЛІЯ «НА ОКО»','1 СТ. Л. — <span class="r">120</span> ККАЛ','САЛАТ: 55 → 175 ККАЛ'],c:120},
+ {t0:6.5,l:['<span class="r">2</span> · МАЙОНЕЗ «ДЛЯ СМАКУ»','1 СТ. Л. — 95 ККАЛ','БІЛЬШЕ, НІЖ <span class="r">ЯЙЦЕ</span>'],c:215},
+ {t0:9.0,l:['<span class="r">3</span> · ПЕРЕКУС <span class="r">СТОЯЧИ</span>','3 ЛОЖКИ МАКАРОНІВ ЗА ДИТИНОЮ','100 ККАЛ'],c:315},
+ {t0:11.5,l:['<span class="r">4</span> · ЛАТЕ БЕЗ ЦУКРУ','350 МЛ — 150 ККАЛ','ЯК ПОРЦІЯ <span class="r">ВІВСЯНКИ</span>'],c:465},
+];
+window.END=18.5;
+const L=document.getElementById('L');let h='';
+h+=`<div class="tx" id="hk" style="left:60px;width:960px;top:470px;font-size:96px;text-align:center">${HOOK.map((w,i)=>`<span class="w" id="hw${i}">${w}</span>`).join(' ')}</div>`;
+SIL.forEach((k,i)=>h+=`<div class="ab" id="s${i}">${svg(k,G,190)}</div>`);
+h+=`<div class="tx" id="drop" style="left:60px;width:960px;top:600px;font-size:118px;text-align:center">І ЦЕ <span class="r">НЕ</span> СОЛОДКЕ</div>`;
+h+=`<div class="ab" id="tort">${svg('tort',W,240)}${X(240,'xt')}</div>`;
+// item 1
+h+=`<div class="ab" id="i1a">${svg('salat',W,380)}</div><div class="ab" id="i1b" style="transform-origin:50% 90%">${svg('oliya',W,200)}</div>`;
+h+=`<div class="ab" id="drip" style="width:12px;border-radius:6px;background:#E8C35A"></div>`;
+h+=`<div class="lab" id="i1n" style="width:220px;font-size:76px">55</div>`;
+// item 2
+h+=`<div class="ab" id="i2a">${svg('lozhka',W,330)}</div><div class="ab" id="i2b">${svg('yaytse',G,170).replace('#141414','#B3B3B3')}</div><div class="ab" id="i2bars"></div>`;
+// item 3
+h+=`<div class="ab" id="i3a">${svg('dytyacha',W,360)}</div>`;[0,1,2].forEach(i=>h+=`<div class="ab" id="i3s${i}">${svg('mak',W,150)}</div>`);
+// item 4
+h+=`<div class="ab" id="i4a">${svg('kava',W,300)}</div><div class="ab" id="i4b">${svg('vivsyanka',W,300)}</div><div class="tx" id="eq" style="font-size:110px;color:#E1141B">=</div>`;
+ITEMS.forEach((it,k)=>h+=`<div class="tx" id="t${k}" style="left:60px;width:960px;top:880px;text-align:center"><div style="font-size:78px;white-space:nowrap">${it.l[0]}</div><div style="font-size:62px;font-weight:600;margin-top:22px">${it.l[1]}</div><div style="font-size:54px;font-weight:600;margin-top:14px;color:#B3B3B3">${it.l[2]}</div></div>`);
+// summary
+h+=`<div class="tx" id="sum2" style="left:60px;width:960px;top:790px;font-size:66px;text-align:center">ЦЕ ПО МІНІМУМУ<br><span class="m">І ЖОДНОЇ ЦУКЕРКИ</span></div>`;
+SIL.forEach((k,i)=>h+=`<div class="ab" id="ms${i}">${svg(k,W,130)}</div>`);
+h+=`<div class="ab" id="cand">${svg('tsukerka',G,140)}${X(140,'xc')}</div>`;
+// final
+h+=`<div class="tx" id="f1" style="left:60px;width:960px;top:330px;font-size:58px;font-weight:600">ХАРЧУВАННЯ В ОНЛАЙН&#8209;ВЕДЕННІ&nbsp;—<br>ПІД ТВІЙ ДЕНЬ</div>`;
+h+=`<div class="tx" id="f2" style="left:60px;width:960px;top:580px;font-size:92px">НАПИШИ&nbsp;<span id="forma" class="w k">«ФОРМА»</span><br>В DIRECT</div>`;
+L.innerHTML=h.replace('id="hw4">ДОДАЮТЬ</span> ','id="hw4">ДОДАЮТЬ</span><br id="hb" style="display:none">');
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lin=(t,t0,d)=>cl((t-t0)/d),eo=x=>1-Math.pow(1-x,3);
+const bounce=x=>{x=cl(x);if(x<.7)return Math.pow(x/.7,2);const y=(x-.7)/.3;return 1-0.07*Math.sin(y*Math.PI)};
+function blurIn(el,t,t0,d=.25){const p=lin(t,t0,d);el.style.opacity=p;el.style.filter=`blur(${(1-p)*20}px)`;el.style.transform=`scale(${0.9+0.1*eo(p)})`;return p}
+function place(el,x,y,o=1,tr=''){el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=o;el.style.transform=tr}
+function fall(el,x,y,t,t0,d=.45,o=1,dist=900){if(t<t0){el.style.opacity=0;return}const p=bounce(lin(t,t0,d));place(el,x,y-(1-p)*dist,o*Math.min(1,lin(t,t0,d*.5)*1.5))}
+function hide(...ids){ids.forEach(i=>{$(i).style.opacity=0})}
+function counterVal(t){let v=0,prev=0;for(const it of ITEMS){if(t>=it.t0){const p=eo(lin(t,it.t0,.4));v=prev+(it.c-prev)*p}prev=it.c}return Math.round(v)}
+function setT(t){
+ const redOn=t<2.0||t>=16.0;$('red').style.opacity=redOn?1:0;$('vig').style.opacity=redOn?1:0;$('haze').style.opacity=redOn?0:1;
+ // hook
+ const hk=$('hk');
+ if(t<3.5){hk.style.opacity=1;hk.style.filter='';HOOK.forEach((w,i)=>{const p=lin(t,i*.13,.2),e=$('hw'+i);e.style.opacity=p;e.style.filter=`blur(${(1-p)*20}px)`;e.style.transform=`scale(${.9+.1*p})`});
+  const p=eo(lin(t,2.0,.3));hk.style.top=(470-190*p)+'px';hk.style.fontSize=(96-46*p)+'px';$('hw3').firstChild.className=p>0?'r':'k';$('hb').style.display=p>0?'':'none';
+  if(t>=3.3)hk.style.opacity=1-lin(t,3.3,.2)}else hk.style.opacity=0;
+ // silhouettes
+ SIL.forEach((k,i)=>{const el=$('s'+i),x=95+i*235,y=1040;
+  if(t<1.2)el.style.opacity=0;
+  else if(t<3.5){fall(el,x,y,t,1.2+i*.12,.45,1,280);const white=t>=2.0;el.querySelectorAll('*').forEach(n=>{if(n.getAttribute('stroke'))n.setAttribute('stroke',white?W:G);if(n.getAttribute('fill')&&n.tagName!=='path'&&n.getAttribute('fill')!=='none'&&n.getAttribute('fill')!=='#141414')n.setAttribute('fill',white?W:G);if(n.tagName==='text')n.setAttribute('fill',white?W:G)});
+   if(t>=2.0){const b=Math.abs(Math.sin((t-2)*Math.PI*2))*22;el.style.transform=`translateY(${-b}px)`}
+   if(t>=3.5)el.style.opacity=0}
+  else{const p=eo(lin(t,3.5,.3));place(el,x,y+p*800,1-p)}});
+ // drop
+ const dr=$('drop');if(t>=2.0&&t<3.5){blurIn(dr,t,2.0,.2);if(t>3.3)dr.style.opacity=1-lin(t,3.3,.2)}else dr.style.opacity=0;
+ const to=$('tort');if(t>=2.1&&t<3.5){fall(to,420,780,t,2.1,.4);$('xt').style.strokeDashoffset=360*(1-lin(t,2.6,.15));if(t>2.85){const p=eo(lin(t,2.85,.35));to.style.transform=`translateX(${-900*p}px)`}}else to.style.opacity=0;
+ // pin + counter
+ const pinOn=t>=3.5&&t<14.0;$('pin').style.opacity=pinOn?lin(t,3.5,.25)*(t>13.8?1-lin(t,13.8,.2):1):0;
+ let k=-1;ITEMS.forEach((it,i)=>{if(t>=it.t0)k=i});$('num').textContent=k>=0?`${k+1}/4`:'';
+ const cnt=$('cnt'),v=counterVal(t);$('cntN').textContent='+'+v;$('cntN').style.color=v>300?R:W;
+ if(t>=3.5&&t<16.0){let o=lin(t,3.5,.25),f='';cnt.style.filter=`blur(${(1-o)*20}px)`;
+  if(t>=14.0){const p=eo(lin(t,14.0,.45));cnt.style.right=(60+(1080/2-60-150)*p)+'px';cnt.style.top=(280+180*p)+'px';cnt.style.transform=`scale(${1+0.9*p})`;cnt.style.transformOrigin='50% 0';cnt.style.textAlign=p>.5?'center':'right';cnt.style.width='300px';o=1-lin(t,15.8,.2)}
+  else{cnt.style.right='60px';cnt.style.top='280px';cnt.style.transform='';cnt.style.transformOrigin='100% 0';cnt.style.textAlign='right';cnt.style.width='auto'}
+  cnt.style.opacity=o}else cnt.style.opacity=0;
+ const pu=$('puls');if(t>=10.0&&t<10.5){const p=lin(t,10.0,.5);pu.style.opacity=Math.sin(p*Math.PI);pu.style.transform=`scale(${1+.15*Math.sin(p*Math.PI)})`;$('cnt').style.transform=`scale(${1+.15*Math.sin(p*Math.PI)})`}else pu.style.opacity=0;
+ // items
+ ITEMS.forEach((it,i)=>{const on=t>=it.t0&&t<it.t0+2.5,tx=$('t'+i);
+  if(!on){tx.style.opacity=0;return}const out=t>it.t0+2.3?lin(t,it.t0+2.3,.2):0;blurIn(tx,t,it.t0+.1,.25);tx.style.opacity*=1-out;});
+ const o1=t>=6.3?1-lin(t,6.3,.2):1,o2=t>=8.8?1-lin(t,8.8,.2):1,o3=t>=11.3?1-lin(t,11.3,.2):1,o4=t>=13.8?1-lin(t,13.8,.2):1;
+ // 1 olive oil
+ if(t>=4.0&&t<6.5){fall($('i1a'),350,470,t,4.0,.4,o1);const b=$('i1b');const tp=eo(lin(t,4.3,.3));place(b,620,330,lin(t,4.2,.2)*o1,`rotate(${-120*tp}deg)`);
+  const d=$('drip');if(t>=4.6&&t<5.3){const p=lin(t,4.6,.25);place(d,515,470,o1);d.style.height=(170*p)+'px';d.style.opacity=(1-lin(t,5.0,.3))*o1}else d.style.opacity=0;
+  }
+ else hide('i1a','i1b','drip');
+ // 2 mayo
+ if(t>=6.5&&t<9.0){fall($('i2a'),250,600,t,6.5,.4,o2);const e=$('i2b');place(e,770,620,lin(t,6.8,.2)*o2);
+  const p=eo(lin(t,7.6,.5)),bars=$('i2bars');bars.innerHTML=`<div style="display:flex;gap:370px;align-items:flex-end;height:120px"><div style="width:70px;height:${110*p}px;background:#fff"></div><div style="width:70px;height:${100*p}px;background:${G}"></div></div>`;place(bars,380,430,lin(t,7.6,.15)*o2)}
+ else hide('i2a','i2b','i2bars');
+ // 3 standing snack
+ if(t>=9.0&&t<11.5){fall($('i3a'),360,500,t,9.0,.4,o3);[0,1,2].forEach(i=>{const el=$('i3s'+i),t0=9.3+i*.3;if(t<t0){el.style.opacity=0;return}const p=eo(lin(t,t0,.5));place(el,465+p*(i-1)*260,560-p*170,o3,`rotate(${-20+i*20}deg)`)})}
+ else hide('i3a','i3s0','i3s1','i3s2');
+ // 4 latte
+ if(t>=11.5&&t<14.0){fall($('i4a'),150,500,t,11.5,.4,o4);const b=$('i4b');if(t>=12.3){blurIn(b,t,12.3,.25);b.style.left='630px';b.style.top='500px';b.style.opacity*=o4}else b.style.opacity=0;
+  const eq=$('eq');eq.style.left='495px';eq.style.top='560px';if(t>=12.1){blurIn(eq,t,12.1,.2);eq.style.opacity*=o4}else eq.style.opacity=0}
+ else hide('i4a','i4b','eq');
+ // summary
+ const s2=$('sum2');if(t>=14.2&&t<16.0){blurIn(s2,t,14.3,.25);if(t>15.8)s2.style.opacity=1-lin(t,15.8,.2)}else s2.style.opacity=0;
+ SIL.forEach((k,i)=>{const el=$('ms'+i);if(t>=14.4&&t<16.0){fall(el,115+i*180,1070,t,14.4+i*.12,.35,t>15.8?1-lin(t,15.8,.2):1,140)}else el.style.opacity=0});
+ const ca=$('cand');if(t>=14.9&&t<16.0){fall(ca,830,1065,t,14.9,.3,t>15.8?1-lin(t,15.8,.2):1,140);$('xc').style.strokeDashoffset=210*(1-lin(t,15.2,.15))}else ca.style.opacity=0;
+ // final
+ const bog=$('bog');if(t>=16.0){const p=eo(lin(t,16.0,.35));const w=540;bog.style.width=w+'px';place(bog,520+(1-p)*500,740,1)}else bog.style.opacity=0;
+ $('glow').style.opacity=t>=16.0?(.75+.25*Math.sin((t-16)*Math.PI*4)):0;
+ const f1=$('f1');if(t>=16.1)blurIn(f1,t,16.1,.25);else f1.style.opacity=0;
+ const f2=$('f2');if(t>=16.8){blurIn(f2,t,16.8,.25);const fo=$('forma');const pp=Math.max(Math.sin(lin(t,17.0,.3)*Math.PI),Math.sin(lin(t,17.5,.3)*Math.PI));fo.style.transform=`scale(${1+.12*pp})`}else f2.style.opacity=0;
+ $('nick').style.opacity=t>=17.0?lin(t,17.0,.3):0;
+}
+setT(0);
+</script>
