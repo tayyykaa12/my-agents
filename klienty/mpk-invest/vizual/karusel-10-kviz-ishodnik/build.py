@@ -55,7 +55,7 @@ n = 2
 for k, ((q, opts), (let, ttl, img, cr, paras)) in enumerate(zip(Q, A), 1):
     fs = 92 if len(q) < 60 else 80
     add(n, '<div class="flat"></div>' + prog(k) +
-        f'<div style="position:absolute;left:72px;right:72px;top:150px"><div class="label">Питання {k} з 5</div>'
+        f'<div style="position:absolute;left:72px;right:72px;top:150px"><div class="label">Питання {k}/5</div>'
         f'<div class="h" style="font-size:{fs}px;margin-top:24px">{q}</div>'
         f'<div style="margin-top:56px">' + ''.join(f'<div class="opt"><b>{l}</b><span>{o}</span></div>' for l, o in zip('АБВ', opts)) +
         '</div></div><div class="hint">Відповідь — на наступному слайді →</div>')
@@ -63,7 +63,7 @@ for k, ((q, opts), (let, ttl, img, cr, paras)) in enumerate(zip(Q, A), 1):
     tfs = 92 if len(ttl) < 14 else 80
     add(n, f'<div class="top" style="background-image:url(img/{img})"></div><div class="topgr"></div>' +
         (f'<div class="credit">{cr}</div>' if cr else '') + prog(k) +
-        f'<div style="position:absolute;left:72px;right:72px;top:470px"><div class="label">Відповідь {k} з 5</div>'
+        f'<div style="position:absolute;left:72px;right:72px;top:470px"><div class="label">Відповідь {k}/5</div>'
         f'<div class="h" style="font-size:{tfs}px;margin-top:22px"><span class="letter">{let}</span>{ttl}</div>'
         f'<div class="body" style="margin-top:36px">' + ''.join(f'<p>{p}</p>' for p in paras) + '</div></div>')
     n += 1
