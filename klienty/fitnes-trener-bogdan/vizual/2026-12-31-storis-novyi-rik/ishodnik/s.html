@@ -1,0 +1,41 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@500;700&family=Marck+Script&display=block" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A0A0A;color:#fff;font-family:Montserrat}
+.z{position:absolute;z-index:2}
+.lab{font:700 28px Montserrat;letter-spacing:.25em;color:#B3B3B3}
+.h{font:700 132px/.98 Oswald;text-transform:uppercase}
+.r{color:#E1141B}
+.t{font:500 38px/1.45 Montserrat}.t p+p{margin-top:22px}
+.sig{font:76px 'Marck Script';transform:rotate(-5deg)}
+.pol{background:#fff;padding:18px 18px 70px;box-shadow:0 30px 70px rgba(0,0,0,.7);transform:rotate(4deg)}
+.pol img{display:block;width:430px;height:520px;object-fit:cover;object-position:15% 0%;filter:saturate(.9) contrast(1.05)}
+.pol div{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:44px 'Marck Script';color:#222}
+.nick{font:500 30px Montserrat;color:#B3B3B3}
+</style></head><body><div id="v">
+<canvas id="fx" width="1080" height="1920" style="position:absolute;inset:0"></canvas>
+<script>(function(){const c=document.getElementById('fx'),g=c.getContext('2d');let s=11;const R=()=>((s=s*16807%2147483647)/2147483647);
+let gr=g.createRadialGradient(1000,200,0,1000,200,1000);gr.addColorStop(0,'rgba(92,10,13,.95)');gr.addColorStop(1,'rgba(92,10,13,0)');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+gr=g.createRadialGradient(80,1850,0,80,1850,900);gr.addColorStop(0,'rgba(92,10,13,.8)');gr.addColorStop(1,'rgba(92,10,13,0)');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+for(let i=0;i<50;i++){const x=R()*1080,y=R()<.55?R()*560:1500+R()*420,rad=14+R()*48,red=R()<.45;const b=g.createRadialGradient(x,y,0,x,y,rad);const col=red?'225,20,27':'255,214,170';
+b.addColorStop(0,`rgba(${col},${.28+R()*.25})`);b.addColorStop(.7,`rgba(${col},.1)`);b.addColorStop(1,`rgba(${col},0)`);g.fillStyle=b;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
+function br(x0,y0,a,len){const x1=x0+Math.cos(a)*len,y1=y0+Math.sin(a)*len;g.strokeStyle='rgba(18,44,30,.96)';g.lineWidth=9;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+ for(let t=.06;t<1;t+=.04){const px=x0+(x1-x0)*t,py=y0+(y1-y0)*t,l=(1-t)*len*.23+12;for(const sg of[-1,1]){const aa=a+sg*(.75+R()*.2);g.strokeStyle=`rgba(${24+R()*16|0},${66+R()*30|0},${44+R()*18|0},.96)`;g.lineWidth=3;g.beginPath();g.moveTo(px,py);g.lineTo(px+Math.cos(aa)*l,py+Math.sin(aa)*l);g.stroke()}}}
+br(1180,-40,2.35,560);br(1160,-60,1.95,440);br(1120,-90,2.7,400);br(-120,2000,-.75,460);br(-90,1990,-1.1,320);
+// ялинкові кульки на гілці
+[[900,330,40,'#E1141B'],[1010,440,32,'#E1141B'],[820,250,26,'#FFFFFF']].forEach(([x,y,r,c])=>{g.strokeStyle='#888';g.lineWidth=2;g.beginPath();g.moveTo(x,y-r-60);g.lineTo(x,y-r);g.stroke();
+ const b=g.createRadialGradient(x-r*.35,y-r*.35,2,x,y,r);b.addColorStop(0,c==='#FFFFFF'?'#fff':'#ff6a6e');b.addColorStop(1,c==='#FFFFFF'?'#9a9a9a':'#7a0a0e');g.fillStyle=b;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#bbb';g.fillRect(x-7,y-r-6,14,9)});
+// гірлянда
+const Y=x=>150+Math.sin(x/160)*22+(x/1080)*30;g.strokeStyle='rgba(70,70,70,.9)';g.lineWidth=3;g.beginPath();for(let x=-20;x<=1100;x+=8)x<0?g.moveTo(x,Y(x)):g.lineTo(x,Y(x));g.stroke();
+for(let x=30;x<1080;x+=80){const y=Y(x),col=(x/80|0)%2?'225,20,27':'255,236,210';const b=g.createRadialGradient(x,y+16,0,x,y+16,48);b.addColorStop(0,`rgba(${col},.9)`);b.addColorStop(.25,`rgba(${col},.45)`);b.addColorStop(1,`rgba(${col},0)`);
+ g.fillStyle=b;g.beginPath();g.arc(x,y+16,48,0,7);g.fill();g.fillStyle=`rgb(${col})`;g.beginPath();g.ellipse(x,y+16,8,12,0,0,7);g.fill();g.fillStyle='#444';g.fillRect(x-5,y,10,6)}
+for(let i=0;i<260;i++){const x=R()*1080,y=R()*1920;if(y>620&&y<1680&&x<1000&&R()<.8)continue;const rad=R()<.85?1+R()*2.6:3+R()*4;g.fillStyle=`rgba(255,255,255,${.25+R()*.55})`;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
+})();</script>
+<div class="z lab" style="left:72px;top:250px">31 ГРУДНЯ</div>
+<div class="z h" style="left:72px;top:300px">З НОВИМ<br><span class="r">РОКОМ</span></div>
+<div class="z pol" style="right:70px;top:640px"><img src="f31.jpg"><div>я і Луна</div></div>
+<div class="z t" style="left:72px;width:470px;top:680px"><p>Дякую, що цього року ти була поруч: читала, питала, пробувала і не здавалася.</p></div>
+<div class="z t" style="left:72px;right:72px;top:1340px"><p>Бажаю тобі в новому році спокійного сну, тепла вдома, світла без перебоїв і тіла, яке не підводить.</p><p>Ці дні відпочивай без докорів. До режиму повернемося разом 💪</p></div>
+<div class="z sig" style="left:80px;top:1700px">Богдан</div>
+<div class="z nick" style="right:72px;top:1745px">@konoplyanik2.0</div>
+</div></body></html>
