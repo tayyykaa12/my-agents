@@ -1,0 +1,80 @@
+{
+ "title": "Богдан · 1.01",
+ "h1": "Контент Богдана · 1 січня (п’ятниця)",
+ "theme": "bogdan",
+ "lead": "Карусель + сторіс з опитуванням. Пунктирні рамки показують, куди ставити стікер і репост: публікуйте версію без рамки.",
+ "sections": [
+  {
+   "when": "1.01",
+   "title": "Карусель «Свята не треба відпрацьовувати»",
+   "zip": "bogdan-c2-01-01",
+   "caption": "Зранку 1 січня хочеться «відпрацювати» стіл: пропустити сніданок і піти на довге кардіо. Розкажу, чому такий день зазвичай закінчується біля холодильника 👇\n\nДо вечора голод бере своє, і о 23:00 ви вже доїдаєте все, що лишилося. Наступного ранку — знову ваги, знову «сьогодні без їжі». Так одне свято розтягується на тиждень.\n\n📍 Що робити замість цього:\n— наступний прийом їжі звичайний, як у будній день: білок на долоню, овочі на пів тарілки;\n— замість години кардіо — прогулянка на 30–40 хвилин удень, тренування у свій звичайний день;\n— залишки, які одразу прибрали в холодильник, — частиною обіду, а не «щоб не пропало» за один вечір;\n— після ночі без сну чи з тривогами спершу сон, потім тренування.\n\n❌ Плюс на вагах 1 січня — передусім вода від солоного й солодкого, а не жир. Вона йде сама за кілька звичайних днів, і голод тут не допоможе.\n\nПерешліть тому, хто вже зібрався 1 січня «відпрацьовувати» стіл.",
+   "items": [
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k1.png",
+     "label": "Слайд 1"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k2.png",
+     "label": "Слайд 2"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k3.png",
+     "label": "Слайд 3"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k4.png",
+     "label": "Слайд 4"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k5.png",
+     "label": "Слайд 5"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k6.png",
+     "label": "Слайд 6"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k7.png",
+     "label": "Слайд 7"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-karusel-C2/ishodnik/out/k8.png",
+     "label": "Слайд 8"
+    }
+   ]
+  },
+  {
+   "when": "1.01",
+   "title": "Сторіс S14 «Що залишилося на столі?»",
+   "zip": "bogdan-s14-01-01",
+   "note": "Сторіс 1: стікер «Опитування», питання «Чого у вас найбільше?», варіанти: Салати / М’ясо, холодець / Торт, цукерки / Нічого не лишилося. Сторіс 4: репост каруселі.",
+   "items": [
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-storis-S14/ishodnik/out/s1.png",
+     "label": "Сторіс 1"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-storis-S14/ishodnik/out/s1-mistse-pid-stiker.png",
+     "label": "Сторіс 1 · де стікер"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-storis-S14/ishodnik/out/s2.png",
+     "label": "Сторіс 2"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-storis-S14/ishodnik/out/s3.png",
+     "label": "Сторіс 3"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-storis-S14/ishodnik/out/s4.png",
+     "label": "Сторіс 4"
+    },
+    {
+     "src": "/home/user/my-agents/klienty/fitnes-trener-bogdan/vizual/2027-01-01-storis-S14/ishodnik/out/s4-mistse-pid-stiker.png",
+     "label": "Сторіс 4 · де репост"
+    }
+   ]
+  }
+ ]
+}
